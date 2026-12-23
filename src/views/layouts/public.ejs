@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="icon" href="/img/logo-uika.png">
+  <link rel="stylesheet" href="<%= u('/css/style.css') %>">
+  <link rel="icon" href="<%= u('/img/logo-uika.png') %>">
 </head>
 <body class="<%= bodyClass %>">
 <a class="skip-link" href="#main"><%= t('Lewati ke konten', 'Skip to content') %></a>
@@ -23,24 +23,24 @@
 <div class="langbar"><div class="container">
   <a class="site-link" href="https://uika-bogor.ac.id" target="_blank" rel="noopener">Website UIKA ↗</a>
   <div class="lang-switch" role="group" aria-label="<%= t('Bahasa', 'Language') %>">
-    <a href="/bahasa/id?next=<%= encodeURIComponent(currentUrl) %>" class="<%= lang === 'id' ? 'on' : '' %>" hreflang="id">ID</a>
-    <a href="/bahasa/en?next=<%= encodeURIComponent(currentUrl) %>" class="<%= lang === 'en' ? 'on' : '' %>" hreflang="en">EN</a>
+    <a href="<%= u('/bahasa/id') %>?next=<%= encodeURIComponent(currentUrl) %>" class="<%= lang === 'id' ? 'on' : '' %>" hreflang="id">ID</a>
+    <a href="<%= u('/bahasa/en') %>?next=<%= encodeURIComponent(currentUrl) %>" class="<%= lang === 'en' ? 'on' : '' %>" hreflang="en">EN</a>
   </div>
 </div></div>
 
 <header class="site-header">
   <div class="container header-row">
-    <a class="brand" href="/" aria-label="Humas UIKA">
-      <img src="/img/logo-uika.png" alt="Universitas Ibn Khaldun Bogor">
+    <a class="brand" href="<%= u('/') %>" aria-label="Humas UIKA">
+      <img src="<%= u('/img/logo-uika.png') %>" alt="Universitas Ibn Khaldun Bogor">
       <span class="brand-sep"></span>
       <span class="brand-unit">Humas<small><%= t('Hubungan Masyarakat Universitas Ibn Khaldun Bogor', 'Public Relations, Ibn Khaldun University Bogor') %></small></span>
     </a>
     <div class="header-actions">
       <% if (user) { %>
-        <a class="btn btn-line btn-sm" href="/admin"><%= t('Dasbor CMS', 'CMS Dashboard') %></a>
+        <a class="btn btn-line btn-sm" href="<%= u('/admin') %>"><%= t('Dasbor CMS', 'CMS Dashboard') %></a>
       <% } else { %>
-        <a class="btn btn-line btn-sm" href="/info-terbaru/agenda-kampus"><%= t('Agenda', 'Agenda') %></a>
-        <a class="btn btn-orange btn-sm" href="/masuk"><%= t('Masuk Admin', 'Admin Sign in') %></a>
+        <a class="btn btn-line btn-sm" href="<%= u('/info-terbaru/agenda-kampus') %>"><%= t('Agenda', 'Agenda') %></a>
+        <a class="btn btn-orange btn-sm" href="<%= u('/masuk') %>"><%= t('Masuk Admin', 'Admin Sign in') %></a>
       <% } %>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span></button>
     </div>
@@ -50,15 +50,15 @@
       <ul>
         <% sitemap.forEach(function (sec) { %>
           <li class="<%= currentPath.indexOf(sec.path) === 0 ? 'active' : '' %>">
-            <a href="<%= sec.path %>"><%= stitle(sec) %></a>
+            <a href="<%= u(sec.path) %>"><%= stitle(sec) %></a>
             <button class="sub-toggle" type="button" aria-expanded="false" aria-label="<%= t('Buka submenu', 'Open submenu') %> <%= stitle(sec) %>">▾</button>
             <ul class="sub">
-              <% sec.children.forEach(function (c) { %><li><a href="<%= c.path %>"><%= stitle(c) %></a></li><% }) %>
+              <% sec.children.forEach(function (c) { %><li><a href="<%= u(c.path) %>"><%= stitle(c) %></a></li><% }) %>
             </ul>
           </li>
         <% }) %>
         <li style="margin-left:auto">
-          <form class="nav-search" action="/cari" method="get" role="search">
+          <form class="nav-search" action="<%= u('/cari') %>" method="get" role="search">
             <label class="visually-hidden" for="nav-q"><%= t('Cari', 'Search') %></label>
             <input id="nav-q" type="search" name="q" maxlength="80" placeholder="<%= t('Cari berita, agenda…', 'Search news, agenda…') %>">
             <button type="submit"><%= t('Cari', 'Go') %></button>
@@ -91,38 +91,38 @@
 <footer class="site-footer">
   <div class="container cols">
     <div>
-      <img class="flogo" src="/img/logo-uika.png" alt="UIKA">
+      <img class="flogo" src="<%= u('/img/logo-uika.png') %>" alt="UIKA">
       <p><strong><%= t('Humas — Universitas Ibn Khaldun Bogor', 'Public Relations — Ibn Khaldun University Bogor') %></strong><br><%= setting('footer_about') %></p>
     </div>
     <div>
       <h4><%= t('Jelajahi', 'Explore') %></h4>
       <ul>
-        <% [0,1,2,3].forEach(function (i) { %><li><a href="<%= sitemap[i].path %>"><%= stitle(sitemap[i]) %></a></li><% }) %>
-        <li><a href="/info-terbaru/kalender.ics"><%= t('Langganan Agenda (.ics)', 'Subscribe to Agenda (.ics)') %></a></li>
+        <% [0,1,2,3].forEach(function (i) { %><li><a href="<%= u(sitemap[i].path) %>"><%= stitle(sitemap[i]) %></a></li><% }) %>
+        <li><a href="<%= u('/info-terbaru/kalender.ics') %>"><%= t('Langganan Agenda (.ics)', 'Subscribe to Agenda (.ics)') %></a></li>
       </ul>
     </div>
     <div>
       <h4><%= t('Layanan & Brand', 'Services & Brand') %></h4>
       <ul>
-        <% [4,5,6,7].forEach(function (i) { %><li><a href="<%= sitemap[i].path %>"><%= stitle(sitemap[i]) %></a></li><% }) %>
+        <% [4,5,6,7].forEach(function (i) { %><li><a href="<%= u(sitemap[i].path) %>"><%= stitle(sitemap[i]) %></a></li><% }) %>
       </ul>
     </div>
     <div>
       <h4><%= t('Tautan UIKA', 'UIKA Links') %></h4>
       <ul>
-        <% footerLinks.forEach(function (q) { %><li><a href="<%= q.url %>" <%- /^https?:/.test(q.url) ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= f(q, 'title') %><%= /^https?:/.test(q.url) ? ' ↗' : '' %></a></li><% }) %>
+        <% footerLinks.forEach(function (q) { %><li><a href="<%= u(q.url) %>" <%- /^https?:/.test(q.url) ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= f(q, 'title') %><%= /^https?:/.test(q.url) ? ' ↗' : '' %></a></li><% }) %>
         <li><a href="mailto:<%= setting('email') %>"><%= setting('email') %></a></li>
         <li><%= setting('hours') %></li>
       </ul>
     </div>
   </div>
   <div class="container bottom"><span>© <%= new Date().getFullYear() %> Humas — Universitas Ibn Khaldun Bogor</span>
-    <span><a href="/peta-situs"><%= t('Peta Situs', 'Site Map') %></a> · <a href="/sitemap.xml">Sitemap XML</a></span></div>
+    <span><a href="<%= u('/peta-situs') %>"><%= t('Peta Situs', 'Site Map') %></a> · <a href="<%= u('/sitemap.xml') %>">Sitemap XML</a></span></div>
 </footer>
 
 <% var wa = setting('whatsapp').replace(/[^0-9]/g, ''); if (wa) { %>
   <a class="wa-float" href="https://wa.me/<%= wa %>" target="_blank" rel="noopener">WhatsApp</a>
 <% } %>
-<script src="/js/app.js" defer></script>
+<script src="<%= u('/js/app.js') %>" defer></script>
 </body>
 </html>

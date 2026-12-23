@@ -6,17 +6,17 @@
   <meta name="robots" content="noindex, nofollow">
   <title><%= title %> · Humas UIKA</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="icon" href="/img/logo-uika.png">
+  <link rel="stylesheet" href="<%= u('/css/style.css') %>">
+  <link rel="icon" href="<%= u('/img/logo-uika.png') %>">
 </head>
 <body class="dash">
 <header class="dash-top"><div class="container">
-  <a class="brand" href="/"><img src="/img/logo-uika.png" alt="UIKA"><span class="brand-sep"></span><span class="brand-unit">Humas</span></a>
+  <a class="brand" href="<%= u('/') %>"><img src="<%= u('/img/logo-uika.png') %>" alt="UIKA"><span class="brand-sep"></span><span class="brand-unit">Humas</span></a>
   <div class="dash-user">
     <span><%= user.name %> <span class="role"><%= ({admin:'Admin',editor:'Editor',petugas:'Petugas',pimpinan:'Pimpinan'})[user.role] %></span></span>
-    <a href="/akun">Akun</a>
-    <a href="/" target="_blank" rel="noopener">Lihat situs ↗</a>
-    <form method="post" action="/keluar" style="display:inline"><input type="hidden" name="_csrf" value="<%= csrfToken() %>"><button class="btn btn-outline btn-xs" type="submit">Keluar</button></form>
+    <a href="<%= u('/akun') %>">Akun</a>
+    <a href="<%= u('/') %>" target="_blank" rel="noopener">Lihat situs ↗</a>
+    <form method="post" action="<%= u('/keluar') %>" style="display:inline"><input type="hidden" name="_csrf" value="<%= csrfToken() %>"><button class="btn btn-outline btn-xs" type="submit">Keluar</button></form>
   </div>
 </div></header>
 <div class="dash-wrap">
@@ -26,15 +26,15 @@
     <% var here = currentPath; function on(p, exact) { return exact ? here === p : here.indexOf(p) === 0; } %>
         <% var B = '/admin'; %>
     <h5>Dasbor</h5>
-    <a class="<%= on(B, true) ? 'on' : '' %>" href="<%= B %>">Ringkasan</a>
-    <a class="<%= on(B + '/laporan') ? 'on' : '' %>" href="<%= B %>/laporan">Laporan Layanan</a>
-    <a href="/info-terbaru/agenda-kampus" target="_blank" rel="noopener">Agenda Kampus ↗</a>
+    <a class="<%= on(B, true) ? 'on' : '' %>" href="<%= u(B) %>">Ringkasan</a>
+    <a class="<%= on(B + '/laporan') ? 'on' : '' %>" href="<%= u(B + '/laporan') %>">Laporan Layanan</a>
+    <a href="<%= u('/info-terbaru/agenda-kampus') %>" target="_blank" rel="noopener">Agenda Kampus ↗</a>
     <% (typeof adminMenu !== 'undefined' ? adminMenu : []).forEach(function (g) { %>
       <h5><%= g.group %></h5>
-      <% g.items.forEach(function (it) { %><a class="<%= on(B + '/konten/' + it.key + '/') || here === B + '/konten/' + it.key ? 'on' : '' %>" href="<%= B %>/konten/<%= it.key %>"><%= it.label %></a><% }) %>
+      <% g.items.forEach(function (it) { %><a class="<%= on(B + '/konten/' + it.key + '/') || here === B + '/konten/' + it.key ? 'on' : '' %>" href="<%= u(B + '/konten/' + it.key) %>"><%= it.label %></a><% }) %>
     <% }) %>
-    <% if (user.role === 'admin') { %><h5>Sistem</h5><a class="<%= on(B + '/audit') ? 'on' : '' %>" href="<%= B %>/audit">Jejak Audit</a><% } %>
-    <h5>Akun</h5><a class="<%= on('/akun') ? 'on' : '' %>" href="/akun">Akun Saya</a>
+    <% if (user.role === 'admin') { %><h5>Sistem</h5><a class="<%= on(B + '/audit') ? 'on' : '' %>" href="<%= u(B + '/audit') %>">Jejak Audit</a><% } %>
+    <h5>Akun</h5><a class="<%= on('/akun') ? 'on' : '' %>" href="<%= u('/akun') %>">Akun Saya</a>
     </div>
   </aside>
   <main class="dash-main" id="main">
@@ -42,6 +42,6 @@
     <%- body %>
   </main>
 </div>
-<script src="/js/app.js" defer></script>
+<script src="<%= u('/js/app.js') %>" defer></script>
 </body>
 </html>

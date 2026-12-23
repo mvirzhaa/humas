@@ -93,8 +93,29 @@ function youtubeId(url) {
   return m ? m[1] : null;
 }
 
-function safeNext(next, fallback = '/') {
-  if (typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')) return next;
+function normalizeBasePath(raw) {
+  let s = String(raw || '').trim();
+  if (!s || s === '/') return '';
+  if (!s.startsWith('/')) s = '/' + s;
+  return s.replace(/\/+$/, '');
+}
+
+function getBasePath() {
+  return normalizeBasePath(process.env.BASE_PATH);
+}
+
+function u(p, bp = getBasePath()) {
+  const s = String(p === undefined || p === null ? '' : p);
+  if (!bp) return s || '/';
+  if (!s) return bp + '/';
+  if (/^(https?:|mailto:|tel:|data:|javascript:|#)/i.test(s) || s.startsWith('?')) return s;
+  if (s === '/') return bp + '/';
+  if (s === bp || s.startsWith(bp + '/') || s.startsWith(bp + '?')) return s;
+  return s.startsWith('/') ? bp + s : bp + '/' + s;
+}
+
+function safeNext(next, fallback = u('/')) {
+  if (typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')) return u(next);
   return fallback;
 }
 
@@ -112,5 +133,5 @@ function icsEscape(s) {
 
 module.exports = {
   TZ, randomCode, slugify, anonymize, maskNim, toDate, fmtDate, fmtDateTime, fmtTime, dtLocal, rupiah,
-  csvEscape, toCsv, youtubeId, safeNext, levelFromPercent, icsEscape,
+  csvEscape, toCsv, youtubeId, normalizeBasePath, getBasePath, u, safeNext, levelFromPercent, icsEscape,
 };

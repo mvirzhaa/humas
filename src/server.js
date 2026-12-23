@@ -11,8 +11,10 @@ const { pool } = require('./db');
 const locals = require('./middleware/locals');
 const csrf = require('./middleware/csrf');
 const { loadUser, requireRole } = require('./middleware/auth');
+const util = require('./util');
 
 const isProd = process.env.NODE_ENV === 'production';
+const basePath = util.getBasePath();
 const app = express();
 
 if (isProd && !process.env.SESSION_SECRET) { console.error('SESSION_SECRET wajib diisi di produksi'); process.exit(1); }
@@ -46,34 +48,47 @@ app.use(helmet({
 
 const uploadDir = process.env.UPLOAD_DIR || path.join(__dirname, '..', 'public', 'uploads');
 fs.mkdirSync(uploadDir, { recursive: true });
-app.use('/uploads', express.static(uploadDir, { maxAge: '7d', index: false, setHeaders: (res) => res.setHeader('Content-Disposition', 'inline') }));
-app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: isProd ? '1d' : 0, index: false }));
 
-app.use(express.urlencoded({ extended: false, limit: '200kb' }));
-app.use(express.json({ limit: '100kb' }));
+const sub = express.Router();
+sub.use('/uploads', express.static(uploadDir, { maxAge: '7d', index: false, setHeaders: (res) => res.setHeader('Content-Disposition', 'inline') }));
+sub.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: isProd ? '1d' : 0, index: false }));
 
-app.use(session({
+sub.use(express.urlencoded({ extended: false, limit: '200kb' }));
+sub.use(express.json({ limit: '100kb' }));
+
+sub.use(session({
   store: new PgStore({ pool, createTableIfMissing: true, tableName: 'session' }),
   name: 'humas.sid',
   secret: process.env.SESSION_SECRET || 'dev-secret-hanya-untuk-pengembangan',
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: 'lax', secure: isProd, maxAge: 1000 * 60 * 60 * 8 },
+  cookie: { httpOnly: true, sameSite: 'lax', secure: isProd, maxAge: 1000 * 60 * 60 * 8, path: basePath || '/' },
 }));
 
-app.use(rateLimit({ windowMs: 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false, skip: () => process.env.NODE_ENV === 'test' }));
-app.use(locals);
-app.use(loadUser);
-app.use(csrf);
+sub.use(rateLimit({ windowMs: 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false, skip: () => process.env.NODE_ENV === 'test' }));
+sub.use(locals);
+sub.use(loadUser);
+sub.use(csrf);
 
 // ---- rute
-app.use('/', require('./routes/public'));
-app.use('/', require('./routes/auth'));
-app.use('/admin', requireRole('admin', 'editor', 'petugas', 'pimpinan'), require('./routes/admin'));
+sub.use('/', require('./routes/public'));
+sub.use('/', require('./routes/auth'));
+sub.use('/admin', requireRole('admin', 'editor', 'petugas', 'pimpinan'), require('./routes/admin'));
 
-app.use((req, res) => {
+sub.use((req, res) => {
   res.status(404).render('error', { layout: 'layouts/public', code: 404, message: res.locals.t('Halaman tidak ditemukan.', 'Page not found.') });
 });
+
+if (basePath) {
+  app.get(basePath, (req, res, next) => (req.originalUrl === basePath ? res.redirect(301, basePath + '/') : next()));
+}
+app.use(basePath || '/', sub);
+if (basePath) {
+  app.get('/', (req, res) => res.redirect(basePath + '/'));
+  app.use(locals, loadUser, csrf, (req, res) => {
+    res.status(404).render('error', { layout: 'layouts/public', code: 404, message: res.locals.t('Halaman tidak ditemukan.', 'Page not found.') });
+  });
+}
 
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
@@ -82,11 +97,12 @@ app.use((err, req, res, next) => {
   const code = err.status || (err.code === 'LIMIT_FILE_SIZE' ? 413 : 500);
   const msg = err.code === 'LIMIT_FILE_SIZE' ? 'Ukuran berkas terlalu besar.'
     : (code < 500 || !isProd ? err.message : 'Terjadi kesalahan pada server.');
+  if (!res.locals.t) return res.status(code).type('text/plain').send(msg);
   res.status(code).render('error', { layout: 'layouts/public', code, message: msg });
 });
 
 const PORT = process.env.PORT || 3000;
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`Humas UIKA berjalan di http://localhost:${PORT}`));
+  app.listen(PORT, () => console.log(`Humas UIKA berjalan di http://localhost:${PORT}${basePath ? basePath + '/' : ''}`));
 }
 module.exports = app;

@@ -9,19 +9,19 @@
 <div class="two">
   <div class="panel"><h2>Agenda Terdekat</h2>
     <% if (!upcoming.length) { %><p class="muted">Belum ada agenda terjadwal.</p><% } %>
-    <% upcoming.forEach(function (e) { %><p class="small"><strong><a href="/info-terbaru/agenda-kampus/<%= e.slug %>"><%= e.title %></a></strong> · <%= fmtDateTime(e.start_at) %> <span class="badge"><%= lbl('evt', e.type) %></span></p><% }) %>
-    <% if (user.role !== 'pimpinan' && user.role !== 'petugas') { %><a class="btn btn-orange btn-sm" href="/admin/konten/events/baru">+ Tambah agenda</a><% } %>
+    <% upcoming.forEach(function (e) { %><p class="small"><strong><a href="<%= u('/info-terbaru/agenda-kampus/' + e.slug) %>"><%= e.title %></a></strong> · <%= fmtDateTime(e.start_at) %> <span class="badge"><%= lbl('evt', e.type) %></span></p><% }) %>
+    <% if (user.role !== 'pimpinan' && user.role !== 'petugas') { %><a class="btn btn-orange btn-sm" href="<%= u('/admin/konten/events/baru') %>">+ Tambah agenda</a><% } %>
   </div>
   <div class="panel"><h2>Layanan Terjadwal</h2>
     <% if (!scheduled.length) { %><p class="muted">Belum ada permohonan yang dijadwalkan.</p><% } %>
     <% scheduled.forEach(function (r) { %><p class="small"><span class="badge orange"><%= fmtDateTime(r.scheduled_at) %></span> <%= lbl('req', r.kind) %> · <%= r.subject %> <span class="muted">(<%= r.name %>)</span></p><% }) %>
-    <% if (user.role === 'admin' || user.role === 'petugas') { %><a class="btn btn-line btn-sm" href="/admin/konten/service_requests">Semua permohonan</a><% } %>
+    <% if (user.role === 'admin' || user.role === 'petugas') { %><a class="btn btn-line btn-sm" href="<%= u('/admin/konten/service_requests') %>">Semua permohonan</a><% } %>
   </div>
 </div>
 <% if (isAdmin) { %>
 <div class="panel"><h2>Aktivitas Terakhir</h2>
   <% if (!recentAudit.length) { %><p class="muted">—</p><% } %>
   <% recentAudit.forEach(function (l) { %><p class="small"><span class="muted"><%= fmtDateTime(l.created_at) %></span> · <%= l.user_name || '—' %> · <strong><%= l.action %></strong> <%= l.entity || '' %> <%= l.entity_id || '' %></p><% }) %>
-  <a class="btn btn-line btn-sm" href="/admin/audit">Jejak audit lengkap</a>
+  <a class="btn btn-line btn-sm" href="<%= u('/admin/audit') %>">Jejak audit lengkap</a>
 </div>
 <% } %>

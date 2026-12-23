@@ -5,7 +5,7 @@
     <h2 class="sec-title mt-2 mb-1"><%= a %></h2>
     <div class="gallery">
       <% albums[a].forEach(function (g) { %>
-        <figure class="gitem"><% if (g.image) { %><a href="<%= g.image %>" target="_blank" rel="noopener"><img src="<%= g.image %>" alt="<%= f(g, 'title') %>" loading="lazy"></a><% } %>
+        <figure class="gitem"><% if (g.image) { %><a href="<%= u(g.image) %>" target="_blank" rel="noopener"><img src="<%= u(g.image) %>" alt="<%= f(g, 'title') %>" loading="lazy"></a><% } %>
           <figcaption><%= f(g, 'title') %><%= g.taken_on ? ' · ' + fmtDate(g.taken_on) : '' %></figcaption></figure>
       <% }) %>
     </div>

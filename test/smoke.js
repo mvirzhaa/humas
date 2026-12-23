@@ -8,7 +8,9 @@ const bcrypt = require('bcryptjs');
 const sitemap = require('../src/sitemap');
 const { resources } = require('../src/admin/resources');
 const { many, one, query, pool } = require('../src/db');
+const util = require('../src/util');
 const app = require('../src/server');
+const bp = util.getBasePath();
 
 const PW = 'Demo#2026humas';
 let base; let fails = 0; let passes = 0;
@@ -78,7 +80,7 @@ async function cleanup() {
   for (const [n, e, r] of [['Smoke Admin', 'smoke-admin@contoh.test', 'admin'], ['Smoke Editor', 'smoke-editor@contoh.test', 'editor'], ['Smoke Petugas', 'smoke-petugas@contoh.test', 'petugas'], ['Smoke Pimpinan', 'smoke-pimpinan@contoh.test', 'pimpinan']])
     await query('INSERT INTO users (name, email, password_hash, role) VALUES ($1,$2,$3,$4)', [n, e, hash, r]);
   const server = http.createServer(app).listen(0);
-  base = 'http://127.0.0.1:' + server.address().port;
+  base = 'http://127.0.0.1:' + server.address().port + bp;
   const anon = client();
   const A = '/info-terbaru/agenda-kampus';
 
@@ -101,13 +103,13 @@ async function cleanup() {
   await get(anon, '/aset/999999/unduh', 404);
   await get(anon, '/admin', 302); await get(anon, '/admin/konten/news', 302); await get(anon, '/admin/laporan', 302);
   const redir = await anon.req('GET', '/kalender'); check('/kalender → 301 ke agenda kampus', redir.status === 301 && /agenda-kampus/.test(redir.loc || ''));
-  const open = await anon.req('GET', '/bahasa/en?next=//evil.example'); check('open redirect pada ganti bahasa ditolak', open.loc === '/', open.loc);
+  const open = await anon.req('GET', '/bahasa/en?next=//evil.example'); check('open redirect pada ganti bahasa ditolak', open.loc === util.u('/'), open.loc);
   await anon.req('GET', '/bahasa/id');
   const xml = await anon.req('GET', '/sitemap.xml'); check('sitemap.xml memuat 35+ URL', (xml.text.match(/<loc>/g) || []).length >= 35, String((xml.text.match(/<loc>/g) || []).length));
   const home = await anon.req('GET', '/');
   check('beranda memuat hero, akses cepat, feed, footer link', /hero-video/.test(home.text) && /Akses Cepat/.test(home.text) && /Feed Terbaru/.test(home.text) && /Sosial Media UIKA/.test(home.text) && /YouTube UIKA TV/.test(home.text) && /Linktree PMB/.test(home.text) && /Portal UIKA Pusat/.test(home.text));
   const nav = home.text;
-  check('menu utama memuat 8 bagian sitemap', sitemap.every((s) => nav.includes(`href="${s.path}"`)));
+  check('menu utama memuat 8 bagian sitemap', sitemap.every((s) => nav.includes(`href="${util.u(s.path)}"`)));
 
   console.log('· aturan publik');
   {
@@ -251,7 +253,7 @@ async function cleanup() {
     const c5 = client(); await c5.req('GET', '/masuk');
     const cc5 = await captchaCode(c5);
     const okLow = await tryLogin(c5, 'smoke-admin@contoh.test', PW, { captcha: cc5.code.toLowerCase() });
-    check('captcha benar (tak peka huruf besar/kecil) + sandi benar → 302 ke /admin', okLow.status === 302 && okLow.loc === '/admin', 'status ' + okLow.status + ' ' + okLow.loc);
+    check('captcha benar (tak peka huruf besar/kecil) + sandi benar → 302 ke /admin', okLow.status === 302 && okLow.loc === util.u('/admin'), 'status ' + okLow.status + ' ' + okLow.loc);
     const adm = await c5.req('GET', '/admin'); check('sesi hasil login valid', adm.status === 200);
     // replay: sesi lain memakai kode yang sama → ditolak (kode terikat sesi)
     const c6 = client(); await c6.req('GET', '/masuk'); await captchaCode(c6);
@@ -320,7 +322,7 @@ async function cleanup() {
     check(key + ' export.csv', (await admin.req('GET', u + '/export.csv')).status === 200);
     await get(admin, u + '?q=a');
     if (!r.noCreate) { const nf = await get(admin, u + '/baru'); check(key + ' form baru memuat _csrf', !!admin.csrf(nf.text)); }
-    const first = (l.text.match(new RegExp(`href="${u.replace(/\//g, '\\/')}\\/([^"\\/]+)\\/edit"`)) || [])[1];
+    const first = (l.text.match(new RegExp(`href="${util.u(u).replace(/\//g, '\\/')}\\/([^"\\/]+)\\/edit"`)) || [])[1];
     if (first) await get(admin, `${u}/${first}/edit`);
   }
 

@@ -1,10 +1,11 @@
 const { one, many } = require('../db');
+const util = require('../util');
 const sitemap = require('../sitemap');
 const { view, byPath, str, like } = require('./helpers');
 
 const sec = (i) => sitemap[i];
 const isEn = (req) => req.lang === 'en';
-const crumbHome = (L) => ({ label: L ? 'Home' : 'Beranda', href: '/' });
+const crumbHome = (L) => ({ label: L ? 'Home' : 'Beranda', href: util.u('/') });
 
 // Render halaman bersitemap: memuat isi CMS (pages) + data tambahan; judul & lead mengikuti halaman CMS bila ada
 async function renderLeaf(req, res, name, data = {}) {

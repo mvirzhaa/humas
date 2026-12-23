@@ -2,11 +2,11 @@
   <div style="max-width:900px"><%- include('../partials/page-body') %></div>
   <h2 class="sec-title mt-2 mb-1"><%= t('Logo', 'Logo') %></h2>
   <% if (!logos.length) { %><p class="muted"><%= t('Belum ada berkas logo.', 'No logo files yet.') %></p><% } %>
-  <div class="grid grid-3"><% logos.forEach(function (a) { %><div class="card plain"><% if (a.preview) { %><img class="thumb contain" src="<%= a.preview %>" alt="<%= f(a, 'title') %>" loading="lazy"><% } %><h3><%= f(a, 'title') %></h3><p class="small"><%= f(a, 'description') %></p><% if (a.file || a.url) { %><a class="btn btn-line btn-sm" href="/aset/<%= a.id %>/unduh">⬇ <%= t('Unduh', 'Download') %></a><% } %></div><% }) %></div>
+  <div class="grid grid-3"><% logos.forEach(function (a) { %><div class="card plain"><% if (a.preview) { %><img class="thumb contain" src="<%= u(a.preview) %>" alt="<%= f(a, 'title') %>" loading="lazy"><% } %><h3><%= f(a, 'title') %></h3><p class="small"><%= f(a, 'description') %></p><% if (a.file || a.url) { %><a class="btn btn-line btn-sm" href="<%= u('/aset/' + a.id + '/unduh') %>">⬇ <%= t('Unduh', 'Download') %></a><% } %></div><% }) %></div>
   <h2 class="sec-title mt-3 mb-1"><%= t('Warna', 'Colours') %></h2>
   <% if (!colors.length) { %><p class="muted"><%= t('Belum ada palet warna.', 'No colour palette yet.') %></p><% } %>
   <div class="grid grid-4"><% colors.forEach(function (a) { %><div class="swatch"><i style="background:<%= /^#[0-9a-fA-F]{6}$/.test(a.hex || '') ? a.hex : '#ccc' %>"></i><strong><%= f(a, 'title') %></strong><code><%= a.hex %></code><span class="small muted"><%= f(a, 'description') %></span></div><% }) %></div>
   <h2 class="sec-title mt-3 mb-1"><%= t('Font', 'Fonts') %></h2>
   <% if (!fonts.length) { %><p class="muted"><%= t('Belum ada ketentuan font.', 'No font guidance yet.') %></p><% } %>
-  <div class="grid grid-3"><% fonts.forEach(function (a) { %><div class="card plain"><h3><%= f(a, 'title') %></h3><p class="small"><%= f(a, 'description') %></p><% if (a.file || a.url) { %><a class="btn btn-line btn-sm" href="/aset/<%= a.id %>/unduh">⬇ <%= t('Unduh', 'Download') %></a><% } %></div><% }) %></div>
+  <div class="grid grid-3"><% fonts.forEach(function (a) { %><div class="card plain"><h3><%= f(a, 'title') %></h3><p class="small"><%= f(a, 'description') %></p><% if (a.file || a.url) { %><a class="btn btn-line btn-sm" href="<%= u('/aset/' + a.id + '/unduh') %>">⬇ <%= t('Unduh', 'Download') %></a><% } %></div><% }) %></div>
 </div></section>

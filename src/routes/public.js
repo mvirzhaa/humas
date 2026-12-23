@@ -12,7 +12,7 @@ const P = (si, ci) => sitemap[si].children[ci].path;
 const secOf = (path) => sitemap.find((s) => path.indexOf(s.path) === 0);
 const crumbsTo = (L, path, last) => {
   const s = secOf(path); const i = L ? 1 : 0; const out = [crumbHome(L)];
-  if (s) { out.push({ label: s.title[i], href: s.path }); const c = s.children.find((x) => x.path === path); if (c && last) out.push({ label: c.title[i], href: c.path }); else if (c) out.push({ label: c.title[i] }); }
+  if (s) { out.push({ label: s.title[i], href: util.u(s.path) }); const c = s.children.find((x) => x.path === path); if (c && last) out.push({ label: c.title[i], href: util.u(c.path) }); else if (c) out.push({ label: c.title[i] }); }
   if (last) out.push({ label: last });
   return out;
 };
@@ -29,11 +29,11 @@ const NEWS_DETAIL = '/info-terbaru/baca';
 // ------------------------------------------------------------------ bahasa, robots, sitemap.xml
 router.get('/bahasa/:code', (req, res) => {
   const code = req.params.code === 'en' ? 'en' : 'id';
-  res.setHeader('Set-Cookie', `humas_lang=${code}; Path=/; Max-Age=31536000; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
-  res.redirect(util.safeNext(req.query.next, '/'));
+  res.setHeader('Set-Cookie', `humas_lang=${code}; Path=${util.getBasePath() || '/'}; Max-Age=31536000; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
+  res.redirect(util.safeNext(req.query.next, util.u('/')));
 });
 router.get('/robots.txt', (req, res) => {
-  res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /masuk\nDisallow: /akun\nDisallow: /captcha.svg\nDisallow: /cari\nSitemap: ${res.locals.baseUrl}/sitemap.xml\n`);
+  res.type('text/plain').send(`User-agent: *\nDisallow: ${util.u('/admin')}\nDisallow: ${util.u('/masuk')}\nDisallow: ${util.u('/akun')}\nDisallow: ${util.u('/captcha.svg')}\nDisallow: ${util.u('/cari')}\nSitemap: ${res.locals.baseUrl}/sitemap.xml\n`);
 });
 router.get('/sitemap.xml', h(async (req, res) => {
   const base = res.locals.baseUrl;
@@ -44,7 +44,7 @@ router.get('/sitemap.xml', h(async (req, res) => {
   const esc = (s) => s.replace(/&/g, '&amp;');
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(base + u)}</loc></url>`).join('\n')}\n</urlset>`);
 }));
-router.get('/kalender', (req, res) => res.redirect(301, S.agenda));
+router.get('/kalender', (req, res) => res.redirect(301, util.u(S.agenda)));
 router.get('/peta-situs', (req, res) => {
   const L = isEn(req);
   res.render('public/sitemap-html', { title: L ? 'Site Map' : 'Peta Situs', lead: '', crumbs: [crumbHome(L), { label: L ? 'Site Map' : 'Peta Situs' }] });
@@ -72,7 +72,7 @@ router.get('/aset/:id/unduh', h(async (req, res, next) => {
   const target = a && safeUrl(a.file || a.url);
   if (!target) return next();
   await query('UPDATE assets SET downloads = downloads + 1 WHERE id = $1', [a.id]);
-  res.redirect(target);
+  res.redirect(target.startsWith('/') ? util.u(target) : target);
 }));
 
 // ------------------------------------------------------------------ beranda
@@ -124,7 +124,7 @@ router.get(`${NEWS_DETAIL}/:slug`, h(async (req, res, next) => {
 async function calendarItems(from, to, tipe) {
   const ev = await many(`SELECT id, slug, type, title_id, title_en, start_at, end_at, all_day, location, mode FROM events
       WHERE published AND start_at < $2 AND COALESCE(end_at, start_at) >= $1 ${tipe ? 'AND type = $3' : ''} ORDER BY start_at`, tipe ? [from, to, tipe] : [from, to]);
-  return ev.map((e) => ({ ...e, href: `${S.agenda}/${e.slug}` }));
+  return ev.map((e) => ({ ...e, href: util.u(`${S.agenda}/${e.slug}`) }));
 }
 leaf(S.agenda, async (req, res) => {
   const nowKey = dayKey(new Date());
@@ -162,7 +162,7 @@ router.get('/info-terbaru/kalender.ics', h(async (req, res) => {
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Humas UIKA//ID', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Agenda Kampus UIKA'];
   items.forEach((e) => {
     lines.push('BEGIN:VEVENT', `UID:humas-${e.id}@uika-bogor.ac.id`, `DTSTAMP:${fmtIcs(new Date())}`, `DTSTART:${fmtIcs(e.start_at)}`, `DTEND:${fmtIcs(e.end_at || new Date(new Date(e.start_at).getTime() + 3600000))}`,
-      `SUMMARY:${util.icsEscape(e.title_id)}`, `LOCATION:${util.icsEscape(e.location || '')}`, `URL:${res.locals.baseUrl}${e.href}`, 'END:VEVENT');
+      `SUMMARY:${util.icsEscape(e.title_id)}`, `LOCATION:${util.icsEscape(e.location || '')}`, `URL:${res.locals.baseUrl}${S.agenda}/${e.slug}`, 'END:VEVENT');
   });
   lines.push('END:VCALENDAR');
   res.type('text/calendar; charset=utf-8').send(lines.join('\r\n'));
@@ -252,7 +252,7 @@ REQ_PAGES.forEach(([path, kind]) => {
   router.get(path, lookupLimiter);
   router.post(path, formLimiter, h(async (req, res) => {
     const L = isEn(req); const t = (a, b) => (L ? b : a);
-    if (str(req.body.website)) { req.flash('success', t('Permohonan diterima.', 'Request received.')); return res.redirect(path); }
+    if (str(req.body.website)) { req.flash('success', t('Permohonan diterima.', 'Request received.')); return res.redirect(util.u(path)); }
     const form = { name: str(req.body.name, 120), email: str(req.body.email, 160).toLowerCase(), phone: str(req.body.phone, 30), organization: str(req.body.organization, 160),
       subject: str(req.body.subject, 160), details: str(req.body.details, 3000), preferred_date: str(req.body.preferred_date, 10), preferred_time: str(req.body.preferred_time, 30),
       attendees: intOr(req.body.attendees), location: str(req.body.location, 160) };
@@ -275,7 +275,7 @@ REQ_PAGES.forEach(([path, kind]) => {
       } catch (err) { if (err.code !== '23505') throw err; }
     }
     req.flash('success', t(`Permohonan terkirim. Kode pelacakan Anda: ${code}. Simpan kode ini bersama email Anda untuk melihat status.`, `Request sent. Your tracking code: ${code}. Keep it together with your email to check the status.`));
-    res.redirect(path);
+    res.redirect(util.u(path));
   }));
 });
 
@@ -283,7 +283,7 @@ REQ_PAGES.forEach(([path, kind]) => {
 leaf(S.kritik, async (req, res) => { await renderLeaf(req, res, 'public/feedback', { form: {}, errors: [] }); });
 router.post(S.kritik, formLimiter, h(async (req, res) => {
   const L = isEn(req); const t = (a, b) => (L ? b : a);
-  if (str(req.body.website)) { req.flash('success', t('Terima kasih atas masukan Anda.', 'Thank you for your feedback.')); return res.redirect(S.kritik); }
+  if (str(req.body.website)) { req.flash('success', t('Terima kasih atas masukan Anda.', 'Thank you for your feedback.')); return res.redirect(util.u(S.kritik)); }
   const rating = intOr(req.body.rating);
   const form = { kind: str(req.body.kind, 12), name: str(req.body.name, 120), email: str(req.body.email, 160).toLowerCase(), message: str(req.body.message, 3000), rating: rating >= 1 && rating <= 5 ? rating : null };
   const errors = [];
@@ -293,7 +293,7 @@ router.post(S.kritik, formLimiter, h(async (req, res) => {
   if (errors.length) return res.status(422).render('public/feedback', { ...(await rl(req, res, S.kritik)), form, errors });
   await query('INSERT INTO feedbacks (kind, name, email, message, rating) VALUES ($1,$2,$3,$4,$5)', [form.kind, form.name || null, form.email || null, form.message, form.rating]);
   req.flash('success', t('Terima kasih. Masukan Anda telah kami terima.', 'Thank you. Your feedback has been received.'));
-  res.redirect(S.kritik);
+  res.redirect(util.u(S.kritik));
 }));
 
 leaf(S.keluhan, async (req, res) => {
@@ -304,7 +304,7 @@ leaf(S.keluhan, async (req, res) => {
 router.get(S.keluhan, lookupLimiter);
 router.post(S.keluhan, formLimiter, h(async (req, res) => {
   const L = isEn(req); const t = (a, b) => (L ? b : a);
-  if (str(req.body.website)) { req.flash('success', t('Laporan diterima.', 'Report received.')); return res.redirect(S.keluhan); }
+  if (str(req.body.website)) { req.flash('success', t('Laporan diterima.', 'Report received.')); return res.redirect(util.u(S.keluhan)); }
   const anon = !!req.body.anonim;
   const form = { category: str(req.body.category, 24), subject: str(req.body.subject, 160), description: str(req.body.description, 4000), evidence_url: str(req.body.evidence_url, 300),
     reporter_name: anon ? '' : str(req.body.reporter_name, 120), reporter_contact: anon ? '' : str(req.body.reporter_contact, 160), anonim: anon };
@@ -324,7 +324,7 @@ router.post(S.keluhan, formLimiter, h(async (req, res) => {
     } catch (err) { if (err.code !== '23505') throw err; }
   }
   req.flash('success', t(`Laporan diterima. SIMPAN kode ini untuk memantau tindak lanjut: ${code}. Kode tidak dapat ditampilkan lagi.`, `Report received. KEEP this code to follow up: ${code}. It cannot be shown again.`));
-  res.redirect(S.keluhan);
+  res.redirect(util.u(S.keluhan));
 }));
 
 leaf(S.kontak, async (req, res) => { await renderLeaf(req, res, 'public/contact', { reqLink: P(5, 0) }); });

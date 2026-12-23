@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title><%= title %></title>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="<%= u('/css/style.css') %>">
 </head>
 <body class="print-page">
 <%- body %>
-<script src="/js/print.js" defer></script>
+<script src="<%= u('/js/print.js') %>" defer></script>
 </body>
 </html>

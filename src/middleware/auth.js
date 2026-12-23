@@ -1,4 +1,5 @@
 const { one } = require('../db');
+const util = require('../util');
 
 const HOME = { admin: '/admin', editor: '/admin', pimpinan: '/admin', petugas: '/admin' };
 
@@ -20,7 +21,7 @@ function requireLogin(req, res, next) {
   if (req.user) return next();
   if (req.method === 'GET') req.session.returnTo = req.originalUrl;
   req.flash('warn', 'Silakan masuk terlebih dahulu.');
-  return res.redirect('/masuk');
+  return res.redirect(util.u('/masuk'));
 }
 
 function requireRole(...roles) {
@@ -28,7 +29,7 @@ function requireRole(...roles) {
     if (!req.user) {
       if (req.method === 'GET') req.session.returnTo = req.originalUrl;
       req.flash('warn', 'Silakan masuk terlebih dahulu.');
-      return res.redirect('/masuk');
+      return res.redirect(util.u('/masuk'));
     }
     if (!roles.includes(req.user.role)) {
       return res.status(403).render('error', { layout: 'layouts/public', code: 403, message: 'Anda tidak memiliki akses ke halaman ini.' });

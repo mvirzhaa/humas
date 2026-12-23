@@ -16,7 +16,7 @@ npm run setup:demo            # (opsional) tambah data contoh & akun demo
 npm start                     # http://localhost:3000
 npm run smoke                 # uji otomatis (membutuhkan data demo)
 ```
-Kata sandi admin awal dicetak di konsol bila `ADMIN_PASSWORD` kosong. Di belakang nginx/HTTPS gunakan `NODE_ENV=production` (trust proxy sudah aktif).
+Kata sandi admin awal dicetak di konsol bila `ADMIN_PASSWORD` kosong. Di belakang nginx/HTTPS gunakan `NODE_ENV=production` (trust proxy sudah aktif), dan untuk subpath (mis. `https://s.uika-bogor.ac.id/humas-uika`) atur `BASE_PATH=/humas-uika` serta `BASE_URL=https://s.uika-bogor.ac.id/humas-uika`.
 
 ## Login & captcha
 Satu pintu masuk: `/masuk` untuk **semua peran** (admin, editor, petugas, pimpinan). Setiap login wajib captcha:

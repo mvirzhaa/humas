@@ -3,7 +3,7 @@
   <div class="panel">
     <h2 style="font-size:1.15rem"><%= t('Kritik & Saran', 'Feedback') %></h2>
     <%- include('../partials/errors') %>
-    <form class="form" method="post" action="<%= currentPath %>" data-once>
+    <form class="form" method="post" action="<%= u(currentPath) %>" data-once>
       <%- include('../partials/csrf') %>
       <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="fld"><span class="req"><%= t('Jenis', 'Type') %></span><select name="kind" required><% ['kritik','saran','apresiasi','pertanyaan'].forEach(function (k) { %><option value="<%= k %>" <%= form.kind === k ? 'selected' : '' %>><%= lbl('fb', k) %></option><% }) %></select></label>

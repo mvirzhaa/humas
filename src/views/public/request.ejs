@@ -5,7 +5,7 @@
     <div class="panel">
       <h2 style="font-size:1.15rem"><%= t('Formulir', 'Form') %> — <%= lbl('req', kind) %></h2>
       <%- include('../partials/errors') %>
-      <form class="form" method="post" action="<%= currentPath %>" data-once>
+      <form class="form" method="post" action="<%= u(currentPath) %>" data-once>
         <%- include('../partials/csrf') %>
         <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="row2">
@@ -32,7 +32,7 @@
   </div>
   <aside><div class="panel">
     <h2 style="font-size:1.05rem"><%= t('Lacak Permohonan', 'Track a Request') %></h2>
-    <form class="form" method="get" action="<%= currentPath %>">
+    <form class="form" method="get" action="<%= u(currentPath) %>">
       <label class="fld"><span><%= t('Kode', 'Code') %></span><input type="text" name="kode" maxlength="20" value="<%= flt.kode %>" placeholder="HUM-XXXXXXX" required></label>
       <label class="fld"><span>Email</span><input type="email" name="email" maxlength="160" value="<%= flt.email %>" required></label>
       <button class="btn btn-green" type="submit"><%= t('Cek status', 'Check status') %></button>

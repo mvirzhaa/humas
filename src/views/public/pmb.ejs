@@ -1,6 +1,6 @@
 <section class="section"><div class="container">
   <div style="max-width:900px"><%- include('../partials/page-body') %></div>
-  <p class="actions-row"><a class="btn btn-orange" href="<%= spmb %>"><%= t('Daftar lewat SPMB resmi', 'Apply via the official SPMB') %> →</a></p>
+  <p class="actions-row"><a class="btn btn-orange" href="<%= u(spmb) %>"><%= t('Daftar lewat SPMB resmi', 'Apply via the official SPMB') %> →</a></p>
   <% if (!rows.length) { %><p class="muted"><%= t('Informasi PMB belum diisi.', 'Admissions information is not filled in yet.') %></p><% } %>
   <% ['gelombang','jalur','beasiswa','biaya','info'].forEach(function (k) { var sub = rows.filter(function (r) { return r.kind === k; }); if (!sub.length) return; %>
     <h2 class="sec-title mt-3 mb-1"><%= lbl('pmb', k) %></h2>
@@ -9,7 +9,7 @@
         <div class="card plain"><h3><%= f(p, 'title') %></h3>
           <% if (p.open_date || p.close_date) { %><p class="meta"><span class="badge <%= open ? '' : 'gray' %>"><%= open ? t('Dibuka', 'Open') : t('Ditutup', 'Closed') %></span> <%= p.open_date ? fmtDate(p.open_date) : '' %><%= p.close_date ? ' – ' + fmtDate(p.close_date) : '' %></p><% } %>
           <% if (f(p, 'body')) { %><div class="prose small"><%- f(p, 'body') %></div><% } %>
-          <% if (p.url) { %><a class="foot" href="<%= p.url %>" target="_blank" rel="noopener"><%= t('Buka tautan', 'Open link') %> ↗</a><% } %></div>
+          <% if (p.url) { %><a class="foot" href="<%= u(p.url) %>" target="_blank" rel="noopener"><%= t('Buka tautan', 'Open link') %> ↗</a><% } %></div>
       <% }) %>
     </div>
   <% }) %>

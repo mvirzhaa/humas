@@ -5,14 +5,14 @@
     <div class="chips"><a class="chip <%= !flt.jenis ? 'on' : '' %>" href="?"><%= t('Semua', 'All') %></a><% kinds.forEach(function (k) { %><a class="chip <%= flt.jenis === k ? 'on' : '' %>" href="?jenis=<%= k %>"><%= lbl('news', k) %></a><% }) %></div>
     <% if (!rows.length) { %><p class="muted"><%= t('Belum ada tulisan.', 'Nothing published yet.') %></p><% } %>
     <% rows.forEach(function (n) { %>
-      <article class="news-row big"><% if (n.image) { %><img class="thumb" src="<%= n.image %>" alt="" loading="lazy"><% } %>
-        <div><p class="meta"><span class="badge <%= n.kind === 'klarifikasi' ? 'orange' : '' %>"><%= lbl('news', n.kind) %></span> <%= n.pinned ? '📌 ' : '' %><%= fmtDate(n.published_at) %></p><h3><a href="/info-terbaru/baca/<%= n.slug %>"><%= f(n, 'title') %></a></h3><p><%= f(n, 'summary') %></p></div></article>
+      <article class="news-row big"><% if (n.image) { %><img class="thumb" src="<%= u(n.image) %>" alt="" loading="lazy"><% } %>
+        <div><p class="meta"><span class="badge <%= n.kind === 'klarifikasi' ? 'orange' : '' %>"><%= lbl('news', n.kind) %></span> <%= n.pinned ? '📌 ' : '' %><%= fmtDate(n.published_at) %></p><h3><a href="<%= u('/info-terbaru/baca/' + n.slug) %>"><%= f(n, 'title') %></a></h3><p><%= f(n, 'summary') %></p></div></article>
     <% }) %>
     <%- include('../partials/pager') %>
   </div>
   <aside><div class="panel"><h2 style="font-size:1.05rem"><%= t('Agenda Terdekat', 'Upcoming Agenda') %></h2>
     <% if (!upcoming.length) { %><p class="muted small"><%= t('Belum ada agenda.', 'No agenda yet.') %></p><% } %>
-    <% upcoming.forEach(function (e) { %><p class="small"><strong><a href="/info-terbaru/agenda-kampus/<%= e.slug %>"><%= f(e, 'title') %></a></strong><br><%= fmtDateTime(e.start_at) %></p><% }) %>
-    <a class="btn btn-line btn-sm" href="/info-terbaru/agenda-kampus"><%= t('Buka kalender', 'Open calendar') %></a></div></aside>
+    <% upcoming.forEach(function (e) { %><p class="small"><strong><a href="<%= u('/info-terbaru/agenda-kampus/' + e.slug) %>"><%= f(e, 'title') %></a></strong><br><%= fmtDateTime(e.start_at) %></p><% }) %>
+    <a class="btn btn-line btn-sm" href="<%= u('/info-terbaru/agenda-kampus') %>"><%= t('Buka kalender', 'Open calendar') %></a></div></aside>
   </div>
 </div></section>

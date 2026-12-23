@@ -1,12 +1,12 @@
 <% if (print) { %>
 <div class="print-wrap">
-  <div class="print-actions"><button class="btn btn-green" data-print type="button">Cetak / Simpan PDF</button> <a class="btn btn-line" href="/admin/laporan">Kembali</a></div>
+  <div class="print-actions"><button class="btn btn-green" data-print type="button">Cetak / Simpan PDF</button> <a class="btn btn-line" href="<%= u('/admin/laporan') %>">Kembali</a></div>
   <h1>Laporan Layanan — Humas UIKA</h1>
   <p class="small">Dicetak <%= fmtDateTime(new Date()) %>. Dihitung otomatis dari data CMS.</p>
 <% } else { %>
 <h1><%= title %></h1>
 <p class="sub">Rekap permohonan layanan publik, keluhan, serta kritik &amp; saran.</p>
-<div class="actions-row" style="margin-bottom:14px"><a class="btn btn-orange" href="/admin/laporan/cetak" target="_blank" rel="noopener">Versi cetak / PDF</a> <a class="btn btn-line btn-sm" href="/admin/laporan/permohonan.csv">⬇ CSV permohonan</a></div>
+<div class="actions-row" style="margin-bottom:14px"><a class="btn btn-orange" href="<%= u('/admin/laporan/cetak') %>" target="_blank" rel="noopener">Versi cetak / PDF</a> <a class="btn btn-line btn-sm" href="<%= u('/admin/laporan/permohonan.csv') %>">⬇ CSV permohonan</a></div>
 <% } %>
 <table class="tbl"><thead><tr><th>Ringkasan</th><th>Jumlah</th></tr></thead><tbody>
   <tr><td>Permohonan layanan (semua)</td><td><strong><%= totals.requests %></strong></td></tr>

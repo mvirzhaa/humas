@@ -84,7 +84,8 @@
   var img = document.querySelector('[data-captcha-img]');
   if (!btn || !img) return;
   function refresh() {
-    img.src = '/captcha.svg?r=' + Date.now() + Math.random().toString(36).slice(2, 6);
+    var base = img.getAttribute('data-captcha-url') || '/captcha.svg';
+    img.src = base + '?r=' + Date.now() + Math.random().toString(36).slice(2, 6);
     var input = document.querySelector('input[name="captcha"]');
     if (input) { input.value = ''; input.focus(); }
   }

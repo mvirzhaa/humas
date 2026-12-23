@@ -12,7 +12,7 @@
       <form method="get" class="inline-form"><input type="hidden" name="bulan" value="<%= ym %>"><input type="hidden" name="tampil" value="<%= flt.tampil %>">
         <label class="visually-hidden" for="cal-jenis"><%= t('Jenis agenda', 'Agenda type') %></label>
         <select id="cal-jenis" name="jenis" data-autosubmit><option value=""><%= t('Semua jenis', 'All types') %></option><% types.forEach(function (k) { %><option value="<%= k %>" <%= flt.tipe === k ? 'selected' : '' %>><%= lbl('evt', k) %></option><% }) %></select><noscript><button class="btn btn-line btn-sm" type="submit">OK</button></noscript></form>
-      <a class="btn btn-line btn-sm" href="/info-terbaru/kalender.ics">⬇ .ics</a>
+      <a class="btn btn-line btn-sm" href="<%= u('/info-terbaru/kalender.ics') %>">⬇ .ics</a>
     </div>
   </div>
   <% if (flt.tampil === 'bulan') { var dn = lang === 'en' ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['Sen','Sel','Rab','Kam','Jum','Sab','Min']; %>

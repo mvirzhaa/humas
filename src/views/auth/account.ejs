@@ -1,7 +1,7 @@
 <h1>Akun Saya</h1><p class="sub"><%= user.email %> · <%= ({admin:'Admin',editor:'Editor',petugas:'Petugas',pimpinan:'Pimpinan'})[user.role] %></p>
 <%- include('../partials/errors') %>
 <div class="panel">
-  <form class="form" method="post" action="/akun" autocomplete="off">
+  <form class="form" method="post" action="<%= u('/akun') %>" autocomplete="off">
     <%- include('../partials/csrf') %>
     <label class="fld"><span class="req">Nama</span><input type="text" name="name" required maxlength="120" value="<%= user.name %>"></label>
     <label class="fld"><span>Telepon</span><input type="tel" name="phone" maxlength="30" value="<%= user.phone || '' %>"></label>

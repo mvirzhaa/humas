@@ -25,7 +25,7 @@
         <% } else if (f.type === 'fk') { %>
           <select id="<%= id %>" name="<%= f.name %>" <%= f.required ? 'required' : '' %> <%= ro ? 'disabled' : '' %>><option value="">—</option><% (options[f.name] || []).forEach(function (o) { %><option value="<%= o.v %>" <%= String(v) === String(o.v) ? 'selected' : '' %>><%= o.l %></option><% }) %></select>
         <% } else if (f.type === 'image' || f.type === 'file') { %>
-          <% if (v) { %><div class="small" style="margin-bottom:6px"><% if (f.type === 'image') { %><img src="<%= v %>" alt="" style="max-height:80px;border-radius:6px;display:block;margin-bottom:4px"><% } %><a href="<%= v %>" target="_blank" rel="noopener"><%= v %></a> <label class="check" style="display:inline-flex"><input type="checkbox" name="_remove_<%= f.name %>" value="1"> hapus</label></div><% } %>
+          <% if (v) { %><div class="small" style="margin-bottom:6px"><% if (f.type === 'image') { %><img src="<%= u(v) %>" alt="" style="max-height:80px;border-radius:6px;display:block;margin-bottom:4px"><% } %><a href="<%= u(v) %>" target="_blank" rel="noopener"><%= v %></a> <label class="check" style="display:inline-flex"><input type="checkbox" name="_remove_<%= f.name %>" value="1"> hapus</label></div><% } %>
           <input id="<%= id %>" type="file" name="<%= f.name %>" <%- f.type === 'image' ? 'accept="image/png,image/jpeg,image/webp,image/gif"' : '' %>>
         <% } else if (f.type === 'password') { %>
           <input id="<%= id %>" type="password" name="<%= f.name %>" minlength="8" autocomplete="new-password" <%= f.required && isNew ? 'required' : '' %> placeholder="<%= isNew ? '' : 'kosongkan bila tidak diubah' %>">

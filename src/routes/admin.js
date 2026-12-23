@@ -6,7 +6,7 @@ const { resources, menuFor } = require('../admin/resources');
 const { h, str } = require('./helpers');
 
 const router = express.Router();
-const BASE = '/admin';
+const BASE = util.u('/admin');
 router.use((req, res, next) => { res.locals.layout = 'layouts/dashboard'; res.locals.nav = 'admin'; res.locals.adminMenu = menuFor(req.user.role); res.locals.adminBase = BASE; next(); });
 const contentRoles = (req, res, next) => (['admin', 'editor', 'petugas'].includes(req.user.role) ? next() : res.status(403).render('error', { layout: 'layouts/public', code: 403, message: 'Peran Pimpinan hanya dapat melihat dasbor dan laporan.' }));
 const adminOnly = (req, res, next) => (req.user.role === 'admin' ? next() : res.status(403).render('error', { layout: 'layouts/public', code: 403, message: 'Halaman ini hanya untuk Admin Humas.' }));

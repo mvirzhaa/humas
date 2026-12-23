@@ -5,7 +5,7 @@
     <div class="panel">
       <h2 style="font-size:1.15rem"><%= t('Formulir Pelaporan Keluhan', 'Complaint Form') %></h2>
       <%- include('../partials/errors') %>
-      <form class="form" method="post" action="<%= currentPath %>" data-once>
+      <form class="form" method="post" action="<%= u(currentPath) %>" data-once>
         <%- include('../partials/csrf') %>
         <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="fld"><span class="req"><%= t('Kategori', 'Category') %></span><select name="category" required><option value=""><%= t('— pilih —', '— select —') %></option><% ['layanan_humas','informasi_keliru','media_sosial','fasilitas','lainnya'].forEach(function (k) { %><option value="<%= k %>" <%= form.category === k ? 'selected' : '' %>><%= lbl('ccat', k) %></option><% }) %></select></label>
@@ -22,7 +22,7 @@
     </div>
   </div>
   <aside><div class="panel"><h2 style="font-size:1.05rem"><%= t('Pantau Laporan', 'Follow Up a Report') %></h2>
-    <form class="form" method="get" action="<%= currentPath %>"><label class="fld"><span><%= t('Kode laporan', 'Report code') %></span><input type="text" name="kode" maxlength="20" required value="<%= flt.kode %>" placeholder="KLH-XXXXXXXX"></label><button class="btn btn-green" type="submit"><%= t('Cek status', 'Check status') %></button></form>
+    <form class="form" method="get" action="<%= u(currentPath) %>"><label class="fld"><span><%= t('Kode laporan', 'Report code') %></span><input type="text" name="kode" maxlength="20" required value="<%= flt.kode %>" placeholder="KLH-XXXXXXXX"></label><button class="btn btn-green" type="submit"><%= t('Cek status', 'Check status') %></button></form>
     <% if (tracking) { %><div class="alert info mt-1"><strong><%= tracking.code %></strong> · <%= lbl('ccat', tracking.category) %><br><%= tracking.subject %><br><%= t('Status', 'Status') %>: <span class="badge"><%= lbl('cstatus', tracking.status) %></span><br><span class="small muted"><%= t('Diterima', 'Received') %> <%= fmtDateTime(tracking.created_at) %></span>
       <% if (tracking.public_reply) { %><hr><strong><%= t('Tanggapan', 'Response') %>:</strong><br><span class="pre"><%= tracking.public_reply %></span><% } %></div><% } %>
     <% if (trackMiss) { %><div class="alert error mt-1"><%= t('Kode tidak ditemukan.', 'Code not found.') %></div><% } %>

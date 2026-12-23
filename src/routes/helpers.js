@@ -1,5 +1,6 @@
 const rateLimit = require('express-rate-limit');
 const sitemap = require('../sitemap');
+const util = require('../util');
 
 const h = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
@@ -13,9 +14,9 @@ for (const sec of sitemap) {
 function crumbsFor(path, lang) {
   const i = lang === 'en' ? 1 : 0;
   const hit = byPath.get(path);
-  const out = [{ label: lang === 'en' ? 'Home' : 'Beranda', href: '/' }];
+  const out = [{ label: lang === 'en' ? 'Home' : 'Beranda', href: util.u('/') }];
   if (!hit) return out;
-  if (hit.section) out.push({ label: hit.section.title[i], href: hit.section.path });
+  if (hit.section) out.push({ label: hit.section.title[i], href: util.u(hit.section.path) });
   out.push({ label: hit.node.title[i] });
   return out;
 }

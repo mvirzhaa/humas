@@ -8,7 +8,7 @@
       <% if (setting('whatsapp')) { %><li><strong>WhatsApp</strong><br><a href="https://wa.me/<%= setting('whatsapp').replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener"><%= setting('whatsapp') %></a></li><% } %>
       <li><strong><%= t('Jam layanan', 'Service hours') %></strong><br><%= setting('hours') %></li>
     </ul>
-    <p><a class="btn btn-orange" href="<%= reqLink %>"><%= t('Ajukan Audiensi', 'Request an Audience') %></a></p></div>
+    <p><a class="btn btn-orange" href="<%= u(reqLink) %>"><%= t('Ajukan Audiensi', 'Request an Audience') %></a></p></div>
   </div>
   <div>
     <% var map = setting('map_embed'); if (/^https:\/\/www\.openstreetmap\.org\//.test(map)) { %>
