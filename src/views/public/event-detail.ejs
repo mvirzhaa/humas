@@ -1,0 +1,13 @@
+<% var past = new Date(e.end_at || e.start_at) < new Date(); %>
+<section class="section"><div class="container" style="max-width:860px">
+  <% if (e.image) { %><img class="thumb" style="max-height:340px;width:100%;object-fit:cover" src="<%= e.image %>" alt=""><% } %>
+  <div class="chips"><span class="badge"><%= lbl('evt', e.type) %></span><span class="badge gray"><%= lbl('mode', e.mode) %></span><% if (past) { %><span class="badge gray"><%= t('Telah berlangsung', 'Past') %></span><% } %></div>
+  <p class="meta mt-1">📅 <%= e.all_day ? fmtDate(e.start_at) : fmtDateTime(e.start_at) %><%= e.end_at && !e.all_day ? ' – ' + fmtTime(e.end_at) : '' %> · 📍 <%= e.location || '—' %><%= e.organizer ? ' · ' + e.organizer : '' %></p>
+  <div class="prose"><%- f(e, 'description') || '' %></div>
+  <p class="actions-row">
+    <% if (e.online_url && !past) { %><a class="btn btn-line btn-sm" href="<%= e.online_url %>" target="_blank" rel="noopener"><%= t('Tautan daring', 'Online link') %></a><% } %>
+    <a class="btn btn-line btn-sm" href="/info-terbaru/agenda-kampus/<%= e.slug %>/ics">⬇ <%= t('Tambah ke kalender', 'Add to calendar') %></a>
+    <a class="btn btn-line btn-sm" href="/info-terbaru/agenda-kampus">← <%= t('Kalender', 'Calendar') %></a>
+  </p>
+  <% if (photos.length) { %><h2 class="sec-title mt-3 mb-1" style="font-size:1.1rem"><%= t('Dokumentasi', 'Documentation') %></h2><div class="gallery"><% photos.forEach(function (g) { %><figure class="gitem"><a href="<%= g.image %>" target="_blank" rel="noopener"><img src="<%= g.image %>" alt="<%= f(g, 'title') %>" loading="lazy"></a><figcaption><%= f(g, 'title') %></figcaption></figure><% }) %></div><% } %>
+</div></section>

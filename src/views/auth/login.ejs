@@ -1,0 +1,21 @@
+<section class="section"><div class="container" style="max-width:460px">
+  <div class="panel">
+    <% if (typeof error !== 'undefined' && error) { %><div class="alert error" role="alert"><%= error %></div><% } %>
+    <form class="form" method="post" action="/masuk" data-once autocomplete="off">
+      <%- include('../partials/csrf') %>
+      <input type="hidden" name="next" value="<%= next %>">
+      <label class="fld"><span class="req">Email</span><input type="email" name="email" required autofocus autocomplete="username" value="<%= email %>"></label>
+      <label class="fld"><span class="req"><%= t('Kata sandi', 'Password') %></span><input type="password" name="password" required autocomplete="current-password"></label>
+      <div class="fld captcha-box">
+        <span class="req"><%= t('Kode keamanan', 'Security code') %></span>
+        <div class="captcha-row">
+          <img class="captcha-img" src="/captcha.svg?r=<%= Date.now() %>" width="220" height="72" alt="<%= t('Gambar kode keamanan', 'Security code image') %>" data-captcha-img>
+          <button type="button" class="btn btn-line captcha-refresh" data-captcha-refresh aria-label="<%= t('Ganti gambar kode', 'Get a new code image') %>" title="<%= t('Ganti gambar', 'New image') %>">&#8635;</button>
+        </div>
+        <input type="text" name="captcha" required maxlength="5" minlength="5" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" pattern="[A-Za-z0-9]{5}" placeholder="<%= t('Ketik 5 karakter pada gambar', 'Type the 5 characters shown') %>" class="captcha-input">
+        <small class="hint"><%= t('Huruf besar/kecil tidak dibedakan. Tidak ada angka 0/1 dan huruf O/I/Q.', 'Not case-sensitive. There is no 0/1 or letters O/I/Q.') %></small>
+      </div>
+      <button class="btn btn-orange" type="submit"><%= t('Masuk', 'Sign in') %></button>
+    </form>
+  </div>
+</div></section>

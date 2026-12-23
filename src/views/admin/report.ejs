@@ -1,0 +1,39 @@
+<% if (print) { %>
+<div class="print-wrap">
+  <div class="print-actions"><button class="btn btn-green" data-print type="button">Cetak / Simpan PDF</button> <a class="btn btn-line" href="/admin/laporan">Kembali</a></div>
+  <h1>Laporan Layanan — Humas UIKA</h1>
+  <p class="small">Dicetak <%= fmtDateTime(new Date()) %>. Dihitung otomatis dari data CMS.</p>
+<% } else { %>
+<h1><%= title %></h1>
+<p class="sub">Rekap permohonan layanan publik, keluhan, serta kritik &amp; saran.</p>
+<div class="actions-row" style="margin-bottom:14px"><a class="btn btn-orange" href="/admin/laporan/cetak" target="_blank" rel="noopener">Versi cetak / PDF</a> <a class="btn btn-line btn-sm" href="/admin/laporan/permohonan.csv">⬇ CSV permohonan</a></div>
+<% } %>
+<table class="tbl"><thead><tr><th>Ringkasan</th><th>Jumlah</th></tr></thead><tbody>
+  <tr><td>Permohonan layanan (semua)</td><td><strong><%= totals.requests %></strong></td></tr>
+  <tr><td>Keluhan</td><td><strong><%= totals.complaints %></strong></td></tr>
+  <tr><td>Kritik &amp; saran</td><td><strong><%= totals.feedbacks %></strong></td></tr>
+  <tr><td>Berita terbit</td><td><strong><%= totals.news %></strong></td></tr>
+  <tr><td>Agenda terbit</td><td><strong><%= totals.events %></strong></td></tr>
+</tbody></table>
+<h2 class="sec-title mt-3 mb-2">Permohonan per Jenis</h2>
+<table class="tbl"><thead><tr><th>Jenis</th><th>Total</th><th>Baru</th><th>Selesai</th><th>Ditolak</th></tr></thead><tbody>
+  <% byKind.forEach(function (r) { %><tr><td><%= lbl('req', r.kind) %></td><td><%= r.total %></td><td><%= r.baru %></td><td><%= r.selesai %></td><td><%= r.ditolak %></td></tr><% }) %>
+  <% if (!byKind.length) { %><tr><td colspan="5" class="muted">Belum ada permohonan.</td></tr><% } %>
+</tbody></table>
+<h2 class="sec-title mt-3 mb-2">Keluhan per Kategori</h2>
+<table class="tbl"><thead><tr><th>Kategori</th><th>Total</th><th>Selesai/ditutup</th></tr></thead><tbody>
+  <% byCat.forEach(function (r) { %><tr><td><%= lbl('ccat', r.category) %></td><td><%= r.total %></td><td><%= r.selesai %></td></tr><% }) %>
+  <% if (!byCat.length) { %><tr><td colspan="3" class="muted">Belum ada keluhan.</td></tr><% } %>
+</tbody></table>
+<h2 class="sec-title mt-3 mb-2">Kritik &amp; Saran</h2>
+<table class="tbl"><thead><tr><th>Jenis</th><th>Total</th><th>Rata-rata nilai</th></tr></thead><tbody>
+  <% fb.forEach(function (r) { %><tr><td><%= lbl('fb', r.kind) %></td><td><%= r.total %></td><td><%= r.rating || '—' %></td></tr><% }) %>
+  <% if (!fb.length) { %><tr><td colspan="3" class="muted">Belum ada masukan.</td></tr><% } %>
+</tbody></table>
+<% if (top.length) { %>
+<h2 class="sec-title mt-3 mb-2">Aset Paling Banyak Diunduh</h2>
+<table class="tbl"><thead><tr><th>Aset</th><th>Jenis</th><th>Unduhan</th></tr></thead><tbody>
+  <% top.forEach(function (r) { %><tr><td><%= r.title_id %></td><td><%= lbl('asset', r.kind) %></td><td><%= r.downloads %></td></tr><% }) %>
+</tbody></table>
+<% } %>
+<% if (print) { %></div><% } %>

@@ -1,0 +1,14 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% if (!rows.length) { %><p class="muted"><%= t('Belum ada konten.', 'No content yet.') %></p><% } %>
+  <div class="gallery">
+    <% rows.forEach(function (g) { var yt = g.video_url ? youtubeId(g.video_url) : null; var sp = g.video_url && /^https:\/\/open\.spotify\.com\/(episode|show|track)\/[A-Za-z0-9]+/.test(g.video_url) ? g.video_url.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0] : null; %>
+      <figure class="gitem">
+        <% if (yt) { %><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/<%= yt %>" title="<%= f(g, 'title') %>" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <% } else if (sp) { %><iframe class="spotify" src="<%= sp %>" title="<%= f(g, 'title') %>" height="152" width="100%" loading="lazy" style="border:0"></iframe>
+        <% } else if (g.video_url) { %><a class="btn btn-line" href="<%= g.video_url %>" target="_blank" rel="noopener">▶ <%= mode === 'podcast' ? t('Dengarkan / tonton', 'Listen / watch') : t('Tonton', 'Watch') %></a><% } %>
+        <figcaption><strong><%= f(g, 'title') %></strong><% if (g.kind === 'reels') { %> <span class="badge">Reels</span><% } %><br><%= f(g, 'description') %><%= g.taken_on ? ' · ' + fmtDate(g.taken_on) : '' %></figcaption>
+      </figure>
+    <% }) %>
+  </div>
+</div></section>

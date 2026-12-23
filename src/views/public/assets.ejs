@@ -1,0 +1,13 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% if (!rows.length) { %><p class="muted"><%= t('Belum ada berkas.', 'No files yet.') %></p><% } %>
+  <% var lastGroup = null; %>
+  <div class="grid grid-3">
+  <% rows.forEach(function (a) { %>
+    <div class="card plain asset"><% if (a.preview) { %><img class="thumb" src="<%= a.preview %>" alt="" loading="lazy"><% } %>
+      <p class="meta"><span class="badge"><%= lbl('asset', a.kind) %></span> <%= a.year || '' %></p>
+      <h3><%= f(a, 'title') %></h3><p class="small"><%= f(a, 'description') %></p>
+      <% if (a.file || a.url) { %><a class="btn btn-line btn-sm" href="/aset/<%= a.id %>/unduh">⬇ <%= t('Unduh', 'Download') %></a><% } %></div>
+  <% }) %>
+  </div>
+</div></section>

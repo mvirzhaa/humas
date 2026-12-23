@@ -1,0 +1,11 @@
+<section class="section"><div class="container" style="max-width:820px">
+  <%- include('../partials/page-body') %>
+  <div class="panel center">
+    <% if (spmbUrl) { %>
+      <p><%= t('Pendaftaran mahasiswa baru dilakukan melalui situs SPMB resmi UIKA.', 'New student registration is done through the official UIKA SPMB site.') %></p>
+      <p><a class="btn btn-orange" href="<%= spmbUrl %>" target="_blank" rel="noopener noreferrer"><%= setting('spmb_label', t('Buka SPMB Resmi', 'Open Official SPMB')) %> ↗</a></p>
+      <p class="small muted"><%= spmbUrl %></p>
+    <% } else { %><div class="alert info"><%= t('Tautan SPMB resmi belum diatur oleh admin (pengaturan spmb_url).', 'The official SPMB link has not been set by the admin yet (setting spmb_url).') %></div><% } %>
+    <% if (linktree) { %><p><a class="btn btn-line" href="<%= linktree %>" target="_blank" rel="noopener noreferrer">Linktree PMB ↗</a></p><% } %>
+  </div>
+</div></section>

@@ -1,0 +1,1 @@
+<% if (page && f(page, 'body')) { %><div class="prose mb-3"><%- f(page, 'body') %></div><% } else if (!page) { %><div class="alert info"><%= t('Konten halaman ini akan segera tersedia.', 'Content for this page is coming soon.') %></div><% } %>

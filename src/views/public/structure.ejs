@@ -1,0 +1,10 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <h2 class="sec-title mb-2"><%= t('Pimpinan Humas', 'PR Leadership') %></h2>
+  <div class="grid grid-3">
+    <% pimpinan.forEach(function (s) { %><div class="card plain person"><% if (s.photo) { %><img class="thumb" src="<%= s.photo %>" alt="" loading="lazy"><% } %><h3><%= s.name %></h3><p class="meta"><%= f(s, 'position') %></p><% if (f(s, 'bio')) { %><p class="small"><%= f(s, 'bio') %></p><% } %><% if (s.email) { %><p class="small"><a href="mailto:<%= s.email %>"><%= s.email %></a></p><% } %></div><% }) %>
+    <% if (!pimpinan.length) { %><p class="muted"><%= t('Data pimpinan belum diisi.', 'Leadership data not filled in yet.') %></p><% } %>
+  </div>
+  <% if (tim.length) { %><h2 class="sec-title mt-3 mb-2"><%= t('Tim Humas', 'PR Team') %></h2>
+  <div class="grid grid-3"><% tim.forEach(function (s) { %><div class="card plain person"><% if (s.photo) { %><img class="thumb" src="<%= s.photo %>" alt="" loading="lazy"><% } %><h3><%= s.name %></h3><p class="meta"><%= f(s, 'position') %></p><% if (f(s, 'bio')) { %><p class="small"><%= f(s, 'bio') %></p><% } %><% if (s.email) { %><p class="small"><a href="mailto:<%= s.email %>"><%= s.email %></a></p><% } %></div><% }) %></div><% } %>
+</div></section>

@@ -1,0 +1,30 @@
+<section class="section"><div class="container"><div class="two" style="grid-template-columns:1.5fr 1fr">
+  <div>
+    <%- include('../partials/page-body') %>
+    <div class="alert info"><%= t('Anda dapat melapor secara anonim. Bila anonim, kami tidak menyimpan nama maupun kontak Anda; simpan kode laporan untuk memantau tindak lanjut.', 'You may report anonymously. If anonymous, we store neither your name nor contact; keep your report code to follow up.') %></div>
+    <div class="panel">
+      <h2 style="font-size:1.15rem"><%= t('Formulir Pelaporan Keluhan', 'Complaint Form') %></h2>
+      <%- include('../partials/errors') %>
+      <form class="form" method="post" action="<%= currentPath %>" data-once>
+        <%- include('../partials/csrf') %>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="fld"><span class="req"><%= t('Kategori', 'Category') %></span><select name="category" required><option value=""><%= t('— pilih —', '— select —') %></option><% ['layanan_humas','informasi_keliru','media_sosial','fasilitas','lainnya'].forEach(function (k) { %><option value="<%= k %>" <%= form.category === k ? 'selected' : '' %>><%= lbl('ccat', k) %></option><% }) %></select></label>
+        <label class="fld"><span class="req"><%= t('Perihal', 'Subject') %></span><input type="text" name="subject" required maxlength="160" value="<%= form.subject || '' %>"></label>
+        <label class="fld"><span class="req"><%= t('Uraian (apa, di mana, kapan)', 'Description (what, where, when)') %></span><textarea name="description" rows="6" required maxlength="4000"><%= form.description || '' %></textarea></label>
+        <label class="fld"><span><%= t('Tautan bukti (opsional)', 'Evidence link (optional)') %></span><input type="url" name="evidence_url" maxlength="300" placeholder="https://" value="<%= form.evidence_url || '' %>"></label>
+        <label class="check"><input type="checkbox" name="anonim" value="1" <%= form.anonim ? 'checked' : '' %>> <%= t('Kirim secara anonim (nama & kontak diabaikan)', 'Submit anonymously (name & contact are ignored)') %></label>
+        <div class="row2">
+          <label class="fld"><span><%= t('Nama (opsional)', 'Name (optional)') %></span><input type="text" name="reporter_name" maxlength="120" value="<%= form.reporter_name || '' %>"></label>
+          <label class="fld"><span><%= t('Email / telepon (opsional)', 'Email / phone (optional)') %></span><input type="text" name="reporter_contact" maxlength="160" value="<%= form.reporter_contact || '' %>"></label>
+        </div>
+        <button class="btn btn-orange" type="submit"><%= t('Kirim Laporan', 'Submit Report') %></button>
+      </form>
+    </div>
+  </div>
+  <aside><div class="panel"><h2 style="font-size:1.05rem"><%= t('Pantau Laporan', 'Follow Up a Report') %></h2>
+    <form class="form" method="get" action="<%= currentPath %>"><label class="fld"><span><%= t('Kode laporan', 'Report code') %></span><input type="text" name="kode" maxlength="20" required value="<%= flt.kode %>" placeholder="KLH-XXXXXXXX"></label><button class="btn btn-green" type="submit"><%= t('Cek status', 'Check status') %></button></form>
+    <% if (tracking) { %><div class="alert info mt-1"><strong><%= tracking.code %></strong> · <%= lbl('ccat', tracking.category) %><br><%= tracking.subject %><br><%= t('Status', 'Status') %>: <span class="badge"><%= lbl('cstatus', tracking.status) %></span><br><span class="small muted"><%= t('Diterima', 'Received') %> <%= fmtDateTime(tracking.created_at) %></span>
+      <% if (tracking.public_reply) { %><hr><strong><%= t('Tanggapan', 'Response') %>:</strong><br><span class="pre"><%= tracking.public_reply %></span><% } %></div><% } %>
+    <% if (trackMiss) { %><div class="alert error mt-1"><%= t('Kode tidak ditemukan.', 'Code not found.') %></div><% } %>
+  </div></aside>
+</div></div></section>

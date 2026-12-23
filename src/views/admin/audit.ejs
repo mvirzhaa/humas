@@ -1,0 +1,7 @@
+<h1><%= title %></h1>
+<p class="sub">300 catatan terakhir tindakan pengguna CMS.</p>
+<form class="filters" method="get"><label class="fld"><span>Aksi</span><select name="aksi" data-autosubmit><option value="">Semua</option><% ['create','update','delete','export'].forEach(function (a) { %><option value="<%= a %>" <%= act === a ? 'selected' : '' %>><%= a %></option><% }) %></select></label></form>
+<div class="panel" style="padding:0"><div class="table-wrap" style="border:0"><table class="tbl"><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Objek</th><th>ID</th><th>Rincian</th></tr></thead><tbody>
+<% rows.forEach(function (l) { %><tr><td class="nowrap small"><%= fmtDateTime(l.created_at) %></td><td><%= l.user_name || '—' %></td><td><span class="badge gray"><%= l.action %></span></td><td><%= l.entity || '' %></td><td><%= l.entity_id || '' %></td><td class="small"><%= l.detail || '' %></td></tr><% }) %>
+<% if (!rows.length) { %><tr><td colspan="6" class="muted">Belum ada catatan.</td></tr><% } %>
+</tbody></table></div></div>

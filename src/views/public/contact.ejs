@@ -1,0 +1,19 @@
+<section class="section"><div class="container"><div class="two" style="grid-template-columns:1fr 1.2fr">
+  <div>
+    <%- include('../partials/page-body') %>
+    <div class="panel"><ul class="contact-list">
+      <li><strong><%= t('Alamat', 'Address') %></strong><br><%= setting('address') %></li>
+      <li><strong>Email</strong><br><a href="mailto:<%= setting('email') %>"><%= setting('email') %></a></li>
+      <li><strong><%= t('Telepon', 'Phone') %></strong><br><a href="tel:<%= setting('phone').replace(/[^+0-9]/g, '') %>"><%= setting('phone') %></a></li>
+      <% if (setting('whatsapp')) { %><li><strong>WhatsApp</strong><br><a href="https://wa.me/<%= setting('whatsapp').replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener"><%= setting('whatsapp') %></a></li><% } %>
+      <li><strong><%= t('Jam layanan', 'Service hours') %></strong><br><%= setting('hours') %></li>
+    </ul>
+    <p><a class="btn btn-orange" href="<%= reqLink %>"><%= t('Ajukan Audiensi', 'Request an Audience') %></a></p></div>
+  </div>
+  <div>
+    <% var map = setting('map_embed'); if (/^https:\/\/www\.openstreetmap\.org\//.test(map)) { %>
+      <div class="map"><iframe src="<%= map %>" title="<%= t('Peta lokasi Humas UIKA', 'Humas UIKA location map') %>" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      <% if (setting('map_link')) { %><p class="small"><a href="<%= setting('map_link') %>" target="_blank" rel="noopener"><%= t('Buka peta lebih besar', 'Open larger map') %> ↗</a></p><% } %>
+    <% } else { %><div class="alert info"><%= t('Peta lokasi belum diatur.', 'Location map not set yet.') %></div><% } %>
+  </div>
+</div></div></section>

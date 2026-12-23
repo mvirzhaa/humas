@@ -1,0 +1,16 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% if (!rows.length) { %><p class="muted"><%= t('Belum ada testimoni.', 'No testimonials yet.') %></p><% } %>
+  <% kinds.forEach(function (k) { var sub = rows.filter(function (r) { return r.kind === k; }); if (!sub.length) return; %>
+    <% if (kinds.length > 1) { %><h2 class="sec-title mt-2 mb-1"><%= lbl('testi', k) %></h2><% } %>
+    <div class="grid grid-3">
+      <% sub.forEach(function (x) { var yt = x.video_url ? youtubeId(x.video_url) : null; %>
+        <figure class="card plain quote">
+          <% if (yt) { %><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/<%= yt %>" title="<%= x.name %>" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><% } %>
+          <blockquote><%= f(x, 'quote') %></blockquote>
+          <figcaption><% if (x.photo) { %><img class="avatar" src="<%= x.photo %>" alt="" loading="lazy"><% } %><strong><%= x.name %></strong><br><span class="meta"><%= f(x, 'role') %></span></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  <% }) %>
+</div></section>

@@ -1,0 +1,19 @@
+<section class="section"><div class="container" style="max-width:760px">
+  <%- include('../partials/page-body') %>
+  <div class="panel">
+    <h2 style="font-size:1.15rem"><%= t('Kritik & Saran', 'Feedback') %></h2>
+    <%- include('../partials/errors') %>
+    <form class="form" method="post" action="<%= currentPath %>" data-once>
+      <%- include('../partials/csrf') %>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="fld"><span class="req"><%= t('Jenis', 'Type') %></span><select name="kind" required><% ['kritik','saran','apresiasi','pertanyaan'].forEach(function (k) { %><option value="<%= k %>" <%= form.kind === k ? 'selected' : '' %>><%= lbl('fb', k) %></option><% }) %></select></label>
+      <div class="row2">
+        <label class="fld"><span><%= t('Nama (opsional)', 'Name (optional)') %></span><input type="text" name="name" maxlength="120" value="<%= form.name || '' %>"></label>
+        <label class="fld"><span><%= t('Email (opsional, bila ingin dibalas)', 'Email (optional, for a reply)') %></span><input type="email" name="email" maxlength="160" value="<%= form.email || '' %>"></label>
+      </div>
+      <label class="fld"><span><%= t('Penilaian layanan Humas (opsional)', 'Rate PR services (optional)') %></span><select name="rating"><option value="">—</option><% [5,4,3,2,1].forEach(function (n) { %><option value="<%= n %>" <%= String(form.rating) === String(n) ? 'selected' : '' %>><%= n %> / 5</option><% }) %></select></label>
+      <label class="fld"><span class="req"><%= t('Pesan', 'Message') %></span><textarea name="message" rows="6" required maxlength="3000"><%= form.message || '' %></textarea></label>
+      <button class="btn btn-orange" type="submit"><%= t('Kirim', 'Send') %></button>
+    </form>
+  </div>
+</div></section>

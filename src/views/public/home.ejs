@@ -1,0 +1,68 @@
+<% var hv = setting('hero_video_url'); var hyt = hv ? youtubeId(hv) : null; var hfile = /^\/uploads\/.+\.(mp4|webm)$/i.test(hv || '') ? hv : null; var poster = setting('hero_poster'); %>
+<section class="hero hero-video">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow"><%= t('Humas Universitas Ibn Khaldun Bogor', 'Public Relations, Ibn Khaldun University Bogor') %></div>
+      <h1><%= setting('hero_title', 'Humas UIKA') %></h1>
+      <p class="sub"><%= setting('hero_subtitle') %></p>
+      <div class="actions">
+        <a class="btn btn-orange" href="<%= spmb %>"><%= t('Info PMB & SPMB', 'Admissions & SPMB') %></a>
+        <a class="btn btn-outline" href="/info-terbaru/agenda-kampus"><%= t('Agenda Kampus', 'Campus Agenda') %></a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <% if (hyt) { %><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/<%= hyt %>" title="<%= t('Video profil kampus', 'Campus profile video') %>" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <% } else if (hfile) { %><video class="hero-video-el" controls preload="metadata" <%- poster ? 'poster="' + poster.replace(/"/g, '') + '"' : '' %>><source src="<%= hfile %>"></video>
+      <% } else { %><div class="hero-media-empty"><%= t('Video profil kampus akan tampil di sini.', 'The campus profile video will appear here.') %></div><% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section"><div class="container">
+  <div class="sec-head"><h2 class="sec-title"><%= t('Akses Cepat', 'Quick Links') %></h2></div>
+  <div class="grid grid-4">
+    <% quick.forEach(function (q) { %>
+      <a class="card quick" href="<%= q.url %>" <%- /^https?:/.test(q.url) ? 'target="_blank" rel="noopener"' : '' %>><h3><%= q.icon ? q.icon + ' ' : '' %><%= f(q, 'title') %></h3><p class="meta"><%= f(q, 'desc') %></p><span class="foot"><%= t('Buka', 'Open') %> →</span></a>
+    <% }) %>
+    <% if (!quick.length) { %><p class="muted"><%= t('Belum ada tautan akses cepat.', 'No quick links yet.') %></p><% } %>
+  </div>
+</div></section>
+
+<section class="section soft"><div class="container two" style="grid-template-columns:1.4fr 1fr">
+  <div>
+    <div class="sec-head"><h2 class="sec-title"><%= t('Feed Terbaru', 'Latest Feed') %></h2><a class="sec-link" href="/info-terbaru/berita-dan-update"><%= t('Semua berita', 'All news') %> →</a></div>
+    <% if (!news.length) { %><p class="muted"><%= t('Belum ada berita.', 'No news yet.') %></p><% } %>
+    <% news.forEach(function (n) { %>
+      <article class="news-row"><div class="date"><b><%= fmtDate(n.published_at, { day: 'numeric', timeZone: 'Asia/Jakarta' }) %></b><span><%= fmtDate(n.published_at, { month: 'short', timeZone: 'Asia/Jakarta' }) %></span></div>
+        <div><h3><a href="/info-terbaru/baca/<%= n.slug %>"><%= n.pinned ? '📌 ' : '' %><%= f(n, 'title') %></a></h3><p class="meta"><span class="badge"><%= lbl('news', n.kind) %></span> <%= f(n, 'summary') %></p></div></article>
+    <% }) %>
+  </div>
+  <div>
+    <div class="sec-head"><h2 class="sec-title"><%= t('Agenda Terdekat', 'Upcoming Agenda') %></h2><a class="sec-link" href="/info-terbaru/agenda-kampus"><%= t('Kalender', 'Calendar') %> →</a></div>
+    <% if (!events.length) { %><p class="muted"><%= t('Belum ada agenda terjadwal.', 'No scheduled agenda yet.') %></p><% } %>
+    <% events.forEach(function (e) { %>
+      <div class="event compact"><div class="date"><b><%= fmtDate(e.start_at, { day: 'numeric', timeZone: 'Asia/Jakarta' }) %></b><span><%= fmtDate(e.start_at, { month: 'short', timeZone: 'Asia/Jakarta' }) %></span></div>
+        <div><h3><a href="/info-terbaru/agenda-kampus/<%= e.slug %>"><%= f(e, 'title') %></a></h3><div class="meta"><span class="badge"><%= lbl('evt', e.type) %></span> <%= e.all_day ? '' : fmtTime(e.start_at) %> <%= e.location ? '· ' + e.location : '' %></div></div></div>
+    <% }) %>
+    <% if (pmb.length) { %><div class="panel mt-2"><h3 style="font-size:1rem"><%= t('PMB sedang dibuka', 'Admissions open') %></h3>
+      <% pmb.forEach(function (p) { %><p class="small"><strong><%= f(p, 'title') %></strong><br><%= p.open_date ? fmtDate(p.open_date) : '' %><%= p.close_date ? ' – ' + fmtDate(p.close_date) : '' %></p><% }) %>
+      <a class="btn btn-orange btn-sm" href="/promosi-dan-pmb/info-pmb-dan-beasiswa"><%= t('Selengkapnya', 'Details') %></a></div><% } %>
+  </div>
+</div></section>
+
+<% if (photos.length || videos.length) { %>
+<section class="section"><div class="container">
+  <div class="sec-head"><h2 class="sec-title"><%= t('Galeri Kampus', 'Campus Gallery') %></h2><a class="sec-link" href="/galeri-kampus/foto-kegiatan"><%= t('Semua galeri', 'Full gallery') %> →</a></div>
+  <% if (photos.length) { %><div class="gallery"><% photos.forEach(function (g) { %><figure class="gitem"><a href="<%= g.image %>" target="_blank" rel="noopener"><img src="<%= g.image %>" alt="<%= f(g, 'title') %>" loading="lazy"></a><figcaption><%= f(g, 'title') %></figcaption></figure><% }) %></div><% } %>
+  <% if (videos.length) { %><div class="gallery mt-2"><% videos.forEach(function (g) { var yt = youtubeId(g.video_url); %><figure class="gitem">
+    <% if (yt) { %><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/<%= yt %>" title="<%= f(g, 'title') %>" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><% } else { %><a class="btn btn-line" href="<%= g.video_url %>" target="_blank" rel="noopener">▶ <%= t('Tonton', 'Watch') %></a><% } %>
+    <figcaption><%= f(g, 'title') %></figcaption></figure><% }) %></div><% } %>
+</div></section>
+<% } %>
+
+<% if (testi.length) { %>
+<section class="section soft"><div class="container">
+  <div class="sec-head"><h2 class="sec-title"><%= t('Testimoni', 'Testimonials') %></h2><a class="sec-link" href="/testimoni/cerita-alumni-dan-mahasiswa"><%= t('Semua testimoni', 'All testimonials') %> →</a></div>
+  <div class="grid grid-3"><% testi.forEach(function (x) { %><figure class="card plain quote"><blockquote><%= f(x, 'quote') %></blockquote><figcaption><strong><%= x.name %></strong><br><span class="meta"><%= f(x, 'role') %></span></figcaption></figure><% }) %></div>
+</div></section>
+<% } %>

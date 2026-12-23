@@ -1,0 +1,46 @@
+<% var needsAttendees = ['campus_visit', 'izin_kegiatan', 'audiensi'].includes(kind); var needsLocation = ['peliputan', 'dokumentasi', 'izin_kegiatan', 'campus_visit'].includes(kind); %>
+<section class="section"><div class="container"><div class="two" style="grid-template-columns:1.5fr 1fr">
+  <div>
+    <%- include('../partials/page-body') %>
+    <div class="panel">
+      <h2 style="font-size:1.15rem"><%= t('Formulir', 'Form') %> — <%= lbl('req', kind) %></h2>
+      <%- include('../partials/errors') %>
+      <form class="form" method="post" action="<%= currentPath %>" data-once>
+        <%- include('../partials/csrf') %>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="row2">
+          <label class="fld"><span class="req"><%= t('Nama', 'Name') %></span><input type="text" name="name" required maxlength="120" value="<%= form.name || '' %>"></label>
+          <label class="fld"><span class="req">Email</span><input type="email" name="email" required maxlength="160" value="<%= form.email || '' %>"></label>
+        </div>
+        <div class="row2">
+          <label class="fld"><span><%= t('Telepon / WhatsApp', 'Phone / WhatsApp') %></span><input type="tel" name="phone" maxlength="30" value="<%= form.phone || '' %>"></label>
+          <label class="fld"><span><%= t('Instansi / organisasi', 'Organisation') %></span><input type="text" name="organization" maxlength="160" value="<%= form.organization || '' %>"></label>
+        </div>
+        <div class="row2">
+          <label class="fld"><span><%= t('Tanggal diharapkan', 'Preferred date') %></span><input type="date" name="preferred_date" value="<%= form.preferred_date || '' %>"></label>
+          <label class="fld"><span><%= t('Waktu / jam', 'Time') %></span><input type="text" name="preferred_time" maxlength="30" placeholder="09.00 – 11.00" value="<%= form.preferred_time || '' %>"></label>
+        </div>
+        <% if (needsAttendees || needsLocation) { %><div class="row2">
+          <% if (needsAttendees) { %><label class="fld"><span><%= t('Perkiraan jumlah peserta', 'Expected attendees') %></span><input type="number" name="attendees" min="1" max="5000" value="<%= form.attendees || '' %>"></label><% } %>
+          <% if (needsLocation) { %><label class="fld"><span><%= t('Lokasi / area kampus', 'Location / campus area') %></span><input type="text" name="location" maxlength="160" value="<%= form.location || '' %>"></label><% } %>
+        </div><% } %>
+        <label class="fld"><span class="req"><%= t('Perihal', 'Subject') %></span><input type="text" name="subject" required maxlength="160" value="<%= form.subject || '' %>"></label>
+        <label class="fld"><span class="req"><%= t('Uraian kebutuhan', 'Details') %></span><textarea name="details" rows="5" required maxlength="3000"><%= form.details || '' %></textarea></label>
+        <button class="btn btn-orange" type="submit"><%= t('Kirim Permohonan', 'Submit Request') %></button>
+      </form>
+    </div>
+  </div>
+  <aside><div class="panel">
+    <h2 style="font-size:1.05rem"><%= t('Lacak Permohonan', 'Track a Request') %></h2>
+    <form class="form" method="get" action="<%= currentPath %>">
+      <label class="fld"><span><%= t('Kode', 'Code') %></span><input type="text" name="kode" maxlength="20" value="<%= flt.kode %>" placeholder="HUM-XXXXXXX" required></label>
+      <label class="fld"><span>Email</span><input type="email" name="email" maxlength="160" value="<%= flt.email %>" required></label>
+      <button class="btn btn-green" type="submit"><%= t('Cek status', 'Check status') %></button>
+    </form>
+    <% if (tracking) { %><div class="alert info mt-1"><strong><%= tracking.code %></strong> · <%= lbl('req', tracking.kind) %><br><%= tracking.subject %><br><%= t('Status', 'Status') %>: <span class="badge"><%= lbl('rstatus', tracking.status) %></span>
+      <% if (tracking.scheduled_at) { %><br><%= t('Jadwal', 'Schedule') %>: <strong><%= fmtDateTime(tracking.scheduled_at) %></strong><% } %>
+      <br><span class="small muted"><%= t('Diajukan', 'Submitted') %> <%= fmtDateTime(tracking.created_at) %></span>
+      <% if (tracking.reply) { %><hr><strong><%= t('Tanggapan Humas', 'PR office reply') %>:</strong><br><span class="pre"><%= tracking.reply %></span><% } %></div><% } %>
+    <% if (trackMiss) { %><div class="alert error mt-1"><%= t('Permohonan tidak ditemukan. Periksa kode dan email Anda.', 'Request not found. Check your code and email.') %></div><% } %>
+  </div></aside>
+</div></div></section>

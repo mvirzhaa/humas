@@ -1,0 +1,34 @@
+<% var TB = { akademik: 'ami', kemahasiswaan: 'wk', seminar: 'bm', pmb: 'rtm', humas: 'vis', kunjungan: 'ot', libur: 'ot', lainnya: 'ot' }; %>
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <div class="cal-bar">
+    <div class="cal-nav"><a class="btn btn-line btn-sm" href="?bulan=<%= prev %>&tampil=<%= flt.tampil %><%= flt.tipe ? '&jenis=' + flt.tipe : '' %>" aria-label="<%= t('Bulan sebelumnya', 'Previous month') %>">‹</a>
+      <strong class="cal-title"><%= monthName %></strong>
+      <a class="btn btn-line btn-sm" href="?bulan=<%= next %>&tampil=<%= flt.tampil %><%= flt.tipe ? '&jenis=' + flt.tipe : '' %>" aria-label="<%= t('Bulan berikutnya', 'Next month') %>">›</a>
+      <% if (ym !== todayYm) { %><a class="btn btn-line btn-sm" href="?tampil=<%= flt.tampil %><%= flt.tipe ? '&jenis=' + flt.tipe : '' %>"><%= t('Bulan ini', 'This month') %></a><% } %></div>
+    <div class="cal-tools">
+      <a class="chip <%= flt.tampil === 'bulan' ? 'on' : '' %>" href="?bulan=<%= ym %>&tampil=bulan<%= flt.tipe ? '&jenis=' + flt.tipe : '' %>"><%= t('Bulan', 'Month') %></a>
+      <a class="chip <%= flt.tampil === 'daftar' ? 'on' : '' %>" href="?bulan=<%= ym %>&tampil=daftar<%= flt.tipe ? '&jenis=' + flt.tipe : '' %>"><%= t('Daftar', 'List') %></a>
+      <form method="get" class="inline-form"><input type="hidden" name="bulan" value="<%= ym %>"><input type="hidden" name="tampil" value="<%= flt.tampil %>">
+        <label class="visually-hidden" for="cal-jenis"><%= t('Jenis agenda', 'Agenda type') %></label>
+        <select id="cal-jenis" name="jenis" data-autosubmit><option value=""><%= t('Semua jenis', 'All types') %></option><% types.forEach(function (k) { %><option value="<%= k %>" <%= flt.tipe === k ? 'selected' : '' %>><%= lbl('evt', k) %></option><% }) %></select><noscript><button class="btn btn-line btn-sm" type="submit">OK</button></noscript></form>
+      <a class="btn btn-line btn-sm" href="/info-terbaru/kalender.ics">⬇ .ics</a>
+    </div>
+  </div>
+  <% if (flt.tampil === 'bulan') { var dn = lang === 'en' ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['Sen','Sel','Rab','Kam','Jum','Sab','Min']; %>
+  <div class="table-wrap"><table class="cal" aria-label="<%= monthName %>"><thead><tr><% dn.forEach(function (d) { %><th scope="col"><%= d %></th><% }) %></tr></thead><tbody>
+    <% weeks.forEach(function (w) { %><tr><% w.forEach(function (c) { %>
+      <td class="<%= c.out ? 'off' : '' %> <%= c.today ? 'today' : '' %>"><span class="d"><%= c.day %></span>
+        <% c.items.slice(0, 3).forEach(function (it) { %><a class="ev t-<%= TB[it.type] || 'ot' %>" href="<%= it.href %>" title="<%= f(it, 'title') %>"><%= f(it, 'title') %></a><% }) %>
+        <% if (c.items.length > 3) { %><span class="more">+<%= c.items.length - 3 %></span><% } %></td>
+    <% }) %></tr><% }) %>
+  </tbody></table></div>
+  <ul class="legend"><% [['akademik','ami'],['kemahasiswaan','wk'],['seminar','bm'],['pmb','rtm'],['humas','vis'],['kunjungan','ot']].forEach(function (p) { %><li><i class="t-<%= p[1] %>"></i><%= lbl('evt', p[0]) %></li><% }) %></ul>
+  <% } %>
+  <h2 class="sec-title mt-3 mb-1"><%= t('Daftar Agenda', 'Agenda List') %> — <%= monthName %></h2>
+  <% if (!list.length) { %><p class="muted"><%= t('Tidak ada agenda pada bulan ini.', 'No agenda this month.') %></p><% } %>
+  <% list.forEach(function (e) { %>
+    <div class="event"><div class="date"><b><%= fmtDate(e.start_at, { day: 'numeric', timeZone: 'Asia/Jakarta' }) %></b><span><%= fmtDate(e.start_at, { month: 'short', timeZone: 'Asia/Jakarta' }) %></span></div>
+      <div><h3><a href="<%= e.href %>"><%= f(e, 'title') %></a></h3><div class="meta"><span class="badge"><%= lbl('evt', e.type) %></span> <%= e.all_day ? t('Sepanjang hari', 'All day') : fmtDateTime(e.start_at) + (e.end_at ? ' – ' + fmtTime(e.end_at) : '') %> <%= e.location ? '· ' + e.location : '' %></div></div></div>
+  <% }) %>
+</div></section>

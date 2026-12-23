@@ -1,0 +1,7 @@
+<section class="section"><div class="container">
+  <div class="grid grid-3">
+    <div class="card plain"><h3><a href="/"><%= t('Beranda', 'Home') %></a></h3></div>
+    <% sitemap.forEach(function (s) { %><div class="card plain"><h3><a href="<%= s.path %>"><%= stitle(s) %></a></h3>
+      <ul class="plainlist compact"><% s.children.forEach(function (c) { %><li><a href="<%= c.path %>"><%= stitle(c) %></a></li><% }) %></ul></div><% }) %>
+  </div>
+</div></section>
