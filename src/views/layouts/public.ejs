@@ -50,14 +50,14 @@
       <ul>
         <% sitemap.forEach(function (sec) { %>
           <li class="<%= currentPath.indexOf(sec.path) === 0 ? 'active' : '' %>">
-            <a href="<%= u(sec.path) %>"><%= stitle(sec) %></a>
+            <a href="<%= u(sec.path) %>" <%- currentPath === sec.path ? 'aria-current="page"' : '' %>><%= stitle(sec) %></a>
             <button class="sub-toggle" type="button" aria-expanded="false" aria-label="<%= t('Buka submenu', 'Open submenu') %> <%= stitle(sec) %>">▾</button>
             <ul class="sub">
-              <% sec.children.forEach(function (c) { %><li><a href="<%= u(c.path) %>"><%= stitle(c) %></a></li><% }) %>
+              <% sec.children.forEach(function (c) { %><li><a href="<%= u(c.path) %>" <%- currentPath === c.path ? 'aria-current="page"' : '' %>><%= stitle(c) %></a></li><% }) %>
             </ul>
           </li>
         <% }) %>
-        <li style="margin-left:auto">
+        <li class="nav-search-item">
           <form class="nav-search" action="<%= u('/cari') %>" method="get" role="search">
             <label class="visually-hidden" for="nav-q"><%= t('Cari', 'Search') %></label>
             <input id="nav-q" type="search" name="q" maxlength="80" placeholder="<%= t('Cari berita, agenda…', 'Search news, agenda…') %>">
